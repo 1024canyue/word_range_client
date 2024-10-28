@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 
 // 页面布局
-import "pages/PhonePage.dart";
-import "pages/PadPage.dart";
-import "pages/WindowsPage.dart";
+import "pages/PhoneView.dart";
+import "pages/PadView.dart";
+import "pages/WindowsView.dart";
 
-void main() {
+void main() async  {
+
   runApp(const MyApp());
 }
 
@@ -18,12 +19,12 @@ class MyApp extends StatelessWidget {
     if(Platform.isAndroid){
       final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
       if(isMobileLayout){
-        return const PhonePage();
+        return const PhoneView();
       }else{
-        return const PadPage();
+        return const PadView();
       }
     }else{
-      return const WindowsPage();
+      return const WindowsView();
     }
   }
 }
