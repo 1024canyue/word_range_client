@@ -57,7 +57,9 @@ class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_currentIndex],
+      body: SafeArea(
+        child:  _pages[_currentIndex],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         onTap: (index){
           setState(() {

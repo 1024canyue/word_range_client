@@ -14,8 +14,8 @@ class GlobalThemData {
   // 亮色配色
   static const ColorScheme lightColorScheme = ColorScheme(
     primary: Color(0xff54BCBD),
-    onPrimary: Colors.black,
-    secondary: Color(0xFFEFF3F3),
+    onPrimary: Color(0xff278abf),
+    secondary: Color(0xff00b8a9),
     onSecondary: Color(0xff00b8a9),
     error: Color(0xfff45078),
     onError: Color(0xfff6416c),
