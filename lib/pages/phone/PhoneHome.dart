@@ -152,6 +152,3 @@ class _StartButton extends StatelessWidget {
     );
   }
 }
-
-
-

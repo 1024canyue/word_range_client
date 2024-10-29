@@ -41,6 +41,12 @@ class _tabState extends State<_tab> with SingleTickerProviderStateMixin {
     const PadProfile(),
   ];
 
+  final List<String> _pageName = [
+    "主页",
+    "活动",
+    "个人中心"
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -68,21 +74,23 @@ class _tabState extends State<_tab> with SingleTickerProviderStateMixin {
             labelType: NavigationRailLabelType.all,
             groupAlignment: 0,
             minWidth: 110,
+            selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
+            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(
                 padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
-                icon: Icon(Icons.home,size: 40,),
-                label: Text('Favorites'),
+                icon: Icon(Icons.home),
+                label: Text('主页'),
               ),
               NavigationRailDestination(
                 padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
-                icon: Icon(Icons.event,size: 40,),
-                label: Text('event'),
+                icon: Icon(Icons.event),
+                label: Text('活动'),
               ),
               NavigationRailDestination(
                 padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
-                icon: Icon(Icons.person,size: 40,),
-                label: Text('Profile'),
+                icon: Icon(Icons.person),
+                label: Text('个人中心'),
               ),
             ],
             selectedIndex: _currentIndex,

@@ -82,21 +82,23 @@ class _tabState extends State<_tab> with SingleTickerProviderStateMixin {
             labelType: NavigationRailLabelType.all,
             groupAlignment: 1,
             minWidth: 80,
-            destinations: <NavigationRailDestination>[
+            selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
+            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            destinations: const <NavigationRailDestination>[
               NavigationRailDestination(
-                padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-                icon: const Icon(Icons.home,size: 17,),
-                label: Text(_pageName[0]),
+                padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                icon: Icon(Icons.home),
+                label: Text("主页"),
               ),
               NavigationRailDestination(
-                padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-                icon: const Icon(Icons.event,size: 17,),
-                label: Text(_pageName[1]),
+                padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                icon: Icon(Icons.event),
+                label: Text("活动"),
               ),
               NavigationRailDestination(
-                padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-                icon: const Icon(Icons.person,size: 17,),
-                label: Text(_pageName[2]),
+                padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                icon: Icon(Icons.person),
+                label: Text("个人中心"),
               ),
             ],
             selectedIndex: _currentIndex,
