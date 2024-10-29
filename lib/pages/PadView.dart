@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import "../config/GlobalThemData.dart";
 
 // 安卓平板
 import "pad/PadHome.dart";
@@ -16,9 +17,7 @@ class _PadViewState extends State<PadView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-        useMaterial3: true
-      ),
+      theme: GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: _tab(),
     );

@@ -7,7 +7,6 @@ import "pages/PadView.dart";
 import "pages/WindowsView.dart";
 
 void main() async  {
-
   runApp(const MyApp());
 }
 
@@ -23,7 +22,7 @@ class MyApp extends StatelessWidget {
       }else{
         return const PadView();
       }
-    }else{
+    }else{   // 目前只支持安卓、Windows
       return const WindowsView();
     }
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import "../config/GlobalThemData.dart";
 
 // 安卓手机
 import "phone/PhoneHome.dart";
@@ -16,9 +17,7 @@ class _PhoneViewState extends State<PhoneView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-          useMaterial3: true
-      ),
+      theme: GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _tabs()
     );

@@ -1,4 +1,4 @@
-import "dart:ffi";
+import "../config/GlobalThemData.dart";
 
 import 'package:flutter/material.dart';
 
@@ -18,9 +18,7 @@ class _WindowsViewState extends State<WindowsView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-          useMaterial3: true
-      ),
+      theme: GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _tab(),
     );
