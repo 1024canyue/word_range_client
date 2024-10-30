@@ -1,5 +1,7 @@
 import "package:flutter/material.dart";
 
+import 'PhonePractice.dart';
+
 /// 手机端主页
 class PhoneHome extends StatefulWidget {
   const PhoneHome({super.key});
@@ -124,7 +126,13 @@ class _StartButton extends StatelessWidget {
       height: 80,
       width: 260,
       child: ElevatedButton(
-        onPressed: (){},
+        onPressed: (){
+          Navigator.of(context).push(
+              MaterialPageRoute(
+                  builder: (context) => const PhonePractice()
+              )
+          );
+        },
         style: ButtonStyle(
             backgroundColor: MaterialStateProperty.all(
                 Theme.of(context).primaryColor
