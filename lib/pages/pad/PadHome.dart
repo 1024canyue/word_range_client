@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import 'PadPractice.dart';
 
 class PadHome extends StatefulWidget {
   const PadHome({super.key});
@@ -111,7 +112,13 @@ class _StartButton extends StatelessWidget {
       height: 80,
       width: 320,
       child: ElevatedButton(
-        onPressed: (){},
+        onPressed: (){
+          Navigator.of(context).push(
+              MaterialPageRoute(
+                  builder: (context) => const PadPractice()
+              )
+          );
+        },
         style: ButtonStyle(
             backgroundColor: MaterialStateProperty.all(
                 Theme.of(context).primaryColor
