@@ -33,6 +33,7 @@ class _tabs extends StatefulWidget {
 
 class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  late PageController _pageController;
 
   int _currentIndex = 0;  // 存储选中了哪一个页面
   final List<Widget> _pages = [
@@ -45,11 +46,13 @@ class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this);
+    _pageController = PageController(initialPage: _currentIndex);
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -58,15 +61,29 @@ class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:  _pages[_currentIndex],
+        child:  PageView(
+          children: _pages,
+          controller: _pageController,
+          onPageChanged: (index){
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         onTap: (index){
+          _pageController.animateToPage(
+              index,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.decelerate
+          );
           setState(() {
             _currentIndex = index;
           });
         },
         currentIndex: _currentIndex,
+        showUnselectedLabels: false,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),

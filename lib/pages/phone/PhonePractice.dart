@@ -127,8 +127,12 @@ class _PhonePracticeState extends State<PhonePractice> {
           children: <Widget>[
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-              child: LinearProgressIndicator(
-                value: (_learnedWordsCount + 1) / _words.length,
+              child: ClipRRect(
+                // 边界半径（`borderRadius`）属性，圆角的边界半径。
+                borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                child: LinearProgressIndicator(
+                  value: (_learnedWordsCount + 1) / _words.length,
+                ),
               ),
             ),
             const SizedBox(height: 20,),
