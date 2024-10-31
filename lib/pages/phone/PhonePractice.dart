@@ -181,6 +181,7 @@ class _PhonePracticeState extends State<PhonePractice> {
                 onChanged: _updateTypedWord,
                 maxLength: _targetWord.length,
                 decoration: const InputDecoration(
+                  enabledBorder: OutlineInputBorder(),
                   border: OutlineInputBorder(),
                   hintText: '请在这里输入',
                 ),
