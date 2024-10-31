@@ -20,7 +20,6 @@ class _PadHomeState extends State<PadHome> {
             _Greetings(),
             _Word(word: "emancipation",translate: "解放、释放",),
             _StartButton(),
-            SizedBox(height: 10,)
           ],
         ),
       ),
@@ -38,7 +37,7 @@ class _Greetings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 130,
+      height: 95,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,19 +47,19 @@ class _Greetings extends StatelessWidget {
               Text(
                 "Hi ",
                 style: TextStyle(
-                    fontWeight: FontWeight.w400, fontSize: 25,
+                    fontWeight: FontWeight.w400, fontSize: 20,
                     color: Theme.of(context).primaryColor
                 ),
               ),
               Text(
                 name,
-                style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 42),
+                style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 37),
               ),
             ],
           ),
           Text(
             greeting,
-            style: const TextStyle(fontWeight: FontWeight.w200, fontSize: 23),
+            style: const TextStyle(fontWeight: FontWeight.w200, fontSize: 19),
           ),
         ],
       ),
@@ -85,14 +84,14 @@ class _Word extends StatelessWidget {
           Text(
             word,
             style: const TextStyle(
-                fontSize: 68,
+                fontSize: 60,
                 fontWeight: FontWeight.w500
             ),
           ),
           Text(
             translate,
             style: const TextStyle(
-                fontSize: 30,
+                fontSize: 23,
                 fontWeight: FontWeight.w300
             ),
           ),
@@ -109,7 +108,7 @@ class _StartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 80,
+      height: 70,
       width: 320,
       child: ElevatedButton(
         onPressed: (){

@@ -114,24 +114,24 @@ class _PadPracticeState extends State<PadPractice> {
         title: const Text("单词学习"),
       ),
       floatingActionButton: SizedBox(
-        height: 80,
-        width: 80,
+        height: 65,
+        width: 65,
         child: FloatingActionButton(
           onPressed: (){
             _clearInput();
           },
           foregroundColor: Theme.of(context).colorScheme.background,
-          child: const Icon(Icons.delete_forever,size: 30,),
+          child: const Icon(Icons.delete_forever,size: 25,),
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: <Widget>[
             SizedBox(
-              width: 700,
-              height: 10,
+              width: 850,
+              height: 5,
               child: ClipRRect(
                 // 边界半径（`borderRadius`）属性，圆角的边界半径。
                 borderRadius: const BorderRadius.all(Radius.circular(10.0)),
@@ -140,54 +140,72 @@ class _PadPracticeState extends State<PadPractice> {
                 ),
               )
             ),
-            const SizedBox(height: 20,),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_targetWord.length, (index){
-                return Text(
-                  _targetWord[index],
-                  style: TextStyle(
-                      color: _wordColors[index],
-                      fontSize: 110.0,
-                      fontWeight: FontWeight.w600
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                const SizedBox(width: 20,),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(_targetWord.length, (index){
+                        return Text(
+                          _targetWord[index],
+                          style: TextStyle(
+                              color: _wordColors[index],
+                              fontSize: 65.0,
+                              fontWeight: FontWeight.w600
+                          ),
+                        );
+                      },),
+                    ),
+                    Text(
+                        _targetTranslation,
+                        style: const TextStyle(
+                            fontSize: 21.0,
+                            fontWeight: FontWeight.w500
+                        )
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  width: 1,
+                  height: 100,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Colors.grey),
                   ),
-                );
-              },),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(_example,
+                        style: const TextStyle(
+                            fontSize: 20.0,
+                            fontWeight: FontWeight.w400
+                        )
+                    ),Text(_exampleTranslation,
+                        style: const TextStyle(
+                            fontSize: 21.0,
+                            fontWeight: FontWeight.w400
+                        )
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 20,),
+              ],
             ),
-            Text(
-                _targetTranslation,
-                style: const TextStyle(
-                    fontSize: 40.0,
-                    fontWeight: FontWeight.w500
-                )
-            ),
-            const SizedBox(height: 40,),
-            Text(
-                _example,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontSize: 37.0,
-                    fontWeight: FontWeight.w400
-                )
-            ),Text(
-                _exampleTranslation,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontSize: 37.0,
-                    fontWeight: FontWeight.w400
-                )
-            ),
-            const SizedBox(height: 50,),
             // 用户输入框
             SizedBox(
               width: 700,
               child: TextField(
                 controller: _textEditingController,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 40),
+                style: const TextStyle(fontSize: 13),
                 onChanged: _updateTypedWord,
                 maxLength: _targetWord.length,
                 decoration: const InputDecoration(
+                  enabledBorder: OutlineInputBorder(),
                   border: OutlineInputBorder(),
                   hintText: '请在这里输入',
                 ),
