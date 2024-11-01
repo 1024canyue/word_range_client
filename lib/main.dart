@@ -12,8 +12,8 @@ void main() async  {
     WidgetsFlutterBinding.ensureInitialized();
     await windowManager.ensureInitialized();
     WindowOptions windowOptions = const WindowOptions(
-      size: Size(1100, 700),
-      minimumSize: Size(1100, 700),
+      size: Size(1100, 750),
+      minimumSize: Size(1100, 750),
       center: true,
       backgroundColor: Colors.transparent,
       skipTaskbar: false,

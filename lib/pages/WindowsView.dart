@@ -19,19 +19,19 @@ class _WindowsViewState extends State<WindowsView> {
     return MaterialApp(
       theme: GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
-      home: const _tab(),
+      home: const _Tabs(),
     );
   }
 }
 
-class _tab extends StatefulWidget {
-  const _tab({super.key});
+class _Tabs extends StatefulWidget {
+  const _Tabs({super.key});
 
   @override
-  State<_tab> createState() => _tabState();
+  State<_Tabs> createState() => _TabState();
 }
 
-class _tabState extends State<_tab> with SingleTickerProviderStateMixin {
+class _TabState extends State<_Tabs> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   int _currentIndex = 0;  // 存储选中了哪一个页面

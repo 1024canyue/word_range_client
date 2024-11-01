@@ -19,19 +19,19 @@ class _PhoneViewState extends State<PhoneView> {
     return MaterialApp(
       theme: GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
-      home: const _tabs()
+      home: const _Tabs()
     );
   }
 }
 
-class _tabs extends StatefulWidget {
-  const _tabs({super.key});
+class _Tabs extends StatefulWidget {
+  const _Tabs({super.key});
 
   @override
-  State<_tabs> createState() => _tabsState();
+  State<_Tabs> createState() => _TabsState();
 }
 
-class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
+class _TabsState extends State<_Tabs> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late PageController _pageController;
 
@@ -62,13 +62,13 @@ class _tabsState extends State<_tabs> with SingleTickerProviderStateMixin {
     return Scaffold(
       body: SafeArea(
         child:  PageView(
-          children: _pages,
           controller: _pageController,
           onPageChanged: (index){
             setState(() {
               _currentIndex = index;
             });
           },
+          children: _pages,
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
