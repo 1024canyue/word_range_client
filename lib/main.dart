@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:window_manager/window_manager.dart';
 import 'dart:io';
 
 // 页面布局
+import 'bloc/UserBloc.dart';
 import "pages/PhoneView.dart";
 import "pages/PadView.dart";
 import "pages/WindowsView.dart";
@@ -26,7 +28,12 @@ void main() async  {
       await windowManager.focus();
     });
   }
-  runApp(const MyApp());
+  runApp(
+    BlocProvider(
+      create: (context) => UserBloc(),
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

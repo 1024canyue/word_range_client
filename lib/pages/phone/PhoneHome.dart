@@ -3,9 +3,9 @@ import "package:flutter/material.dart";
 import 'PhonePractice.dart';
 
 // 组件
-import 'package:word_range_client/components/home/Greetings.dart';
-import 'package:word_range_client/components/home/WordOfDay.dart';
-import 'package:word_range_client/components/home/StartButton.dart';
+import 'package:word_range_client/widgets/home/Greetings.dart';
+import 'package:word_range_client/widgets/home/WordOfDay.dart';
+import 'package:word_range_client/widgets/home/StartButton.dart';
 
 
 /// 手机端主页

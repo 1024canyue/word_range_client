@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import "package:word_range_client/pojo/vo/UserVo.dart";
+import "../bloc/UserBloc.dart";
 import "../config/GlobalThemData.dart";
-
 // 安卓手机
+import "general/GeneralWelcome.dart";
 import "phone/PhoneHome.dart";
 import "phone/PhoneEvent.dart";
 import "phone/PhoneProfile.dart";
@@ -14,6 +17,13 @@ class PhoneView extends StatefulWidget {
 }
 
 class _PhoneViewState extends State<PhoneView> {
+
+  @override
+  void initState() {
+    super.initState();
+    BlocProvider.of<UserBloc>(context).add(LoadUser());
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -31,7 +41,38 @@ class _Tabs extends StatefulWidget {
   State<_Tabs> createState() => _TabsState();
 }
 
-class _TabsState extends State<_Tabs> with SingleTickerProviderStateMixin {
+class _TabsState extends State<_Tabs> {
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<UserBloc, UserState>(
+      builder: (context, state) {
+        if (state is UserLoading) {
+          return const CircularProgressIndicator();
+        } else if (state is UserLoaded) {
+          final userViewModel = state.userViewModel;
+          UserVo? currentUser = userViewModel.currentUser;
+          // 若未登录
+          if(currentUser == null){
+            return const GeneralWelcome();
+          }
+          return const _TabsView();
+        } else {
+          return Container();
+        }
+      },
+    );
+  }
+}
+
+
+class _TabsView extends StatefulWidget {
+  const _TabsView({super.key});
+
+  @override
+  State<_TabsView> createState() => _TabsViewState();
+}
+
+class _TabsViewState extends State<_TabsView> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late PageController _pageController;
 
@@ -99,7 +140,6 @@ class _TabsState extends State<_Tabs> with SingleTickerProviderStateMixin {
           ),
         ],
       ),
-
     );
   }
 }

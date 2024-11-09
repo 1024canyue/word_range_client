@@ -1,11 +1,11 @@
 import "package:flutter/material.dart";
 
 // 组件
-import 'package:word_range_client/components/profile/TopButtons.dart';
-import 'package:word_range_client/components/profile/UserProfile.dart';
-import 'package:word_range_client/components/profile/UserDate.dart';
-import 'package:word_range_client/components/profile/Practice.dart';
-import 'package:word_range_client/components/profile/Features.dart';
+import 'package:word_range_client/widgets/profile/TopButtons.dart';
+import 'package:word_range_client/widgets/profile/UserProfile.dart';
+import 'package:word_range_client/widgets/profile/UserDate.dart';
+import 'package:word_range_client/widgets/profile/Practice.dart';
+import 'package:word_range_client/widgets/profile/Features.dart';
 
 class WindowsProfile extends StatefulWidget {
   const WindowsProfile({super.key});
