@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import "pages/PadView.dart";
 import "pages/WindowsView.dart";
 
 void main() async  {
+  // Windows窗口限制
   if(Platform.isWindows){
     WidgetsFlutterBinding.ensureInitialized();
     await windowManager.ensureInitialized();
