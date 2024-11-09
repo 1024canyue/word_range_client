@@ -8,7 +8,11 @@ class GlobalThemData {
   static ThemeData darkThemeData = themeData(darkColorScheme, _darkFocusColor);
 
   static ThemeData themeData(ColorScheme colorScheme, Color focusColor) {
-    return ThemeData(useMaterial3: true,colorScheme: colorScheme, focusColor: focusColor);
+    return ThemeData(
+        useMaterial3: true,
+        colorScheme: colorScheme,
+        focusColor: focusColor
+    );
   }
 
   // 亮色配色
