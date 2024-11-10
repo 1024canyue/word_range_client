@@ -24,4 +24,12 @@ class UserViewModel {
     return null;
   }
 
+  Future<UserVo?> saveCurrentUserToLocalStorage(String userVoJson) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (userVoJson != '') {
+      prefs.setString("currentUser", userVoJson);
+    }
+    return null;
+  }
+
 }

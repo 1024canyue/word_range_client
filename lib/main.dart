@@ -31,7 +31,7 @@ void main() async  {
   runApp(
     BlocProvider(
       create: (context) => UserBloc(),
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
