@@ -1,7 +1,12 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:word_range_client/pojo/vo/LoginResponseVo.dart';
 import 'package:word_range_client/pojo/vo/UserVo.dart';
+import 'package:word_range_client/repositories/UserRepository.dart';
+
+import '../pojo/Result.dart';
+
 
 class UserViewModel {
   UserViewModel() {
@@ -31,5 +36,12 @@ class UserViewModel {
     }
     return null;
   }
+
+  Future<Result> login(String phone, String password) async{
+    Result result = await UserRepository.login(phone, password);
+    LoginResponseVo loginResponseVo = LoginResponseVo.fromJson(result.data ?? {});
+    return result;
+  }
+
 
 }

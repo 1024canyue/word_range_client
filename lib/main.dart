@@ -1,13 +1,14 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:window_manager/window_manager.dart';
 import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:toastification/toastification.dart';
+import 'package:window_manager/window_manager.dart';
 
 // 页面布局
 import 'bloc/UserBloc.dart';
-import "pages/PhoneView.dart";
 import "pages/PadView.dart";
+import "pages/PhoneView.dart";
 import "pages/WindowsView.dart";
 
 void main() async  {
@@ -31,7 +32,9 @@ void main() async  {
   runApp(
     BlocProvider(
       create: (context) => UserBloc(),
-      child: const MyApp(),
+      child: const ToastificationWrapper(
+        child: MyApp(),
+      ),
     ),
   );
 }

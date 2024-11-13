@@ -2,13 +2,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:word_range_client/pojo/vo/UserVo.dart';
-import 'package:word_range_client/viewModels/UserViewModel.dart';
-
-import 'package:word_range_client/pages/PhoneView.dart';
 import 'package:word_range_client/pages/PadView.dart';
+import 'package:word_range_client/pages/PhoneView.dart';
 import 'package:word_range_client/pages/WindowsView.dart';
 import 'package:word_range_client/pages/general/RegisterView.dart';
+import 'package:word_range_client/viewModels/UserViewModel.dart';
+import 'package:word_range_client/widgets/general/Toastification.dart';
+
+import '../../pojo/Result.dart';
+import '../../pojo/vo/UserVo.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -19,7 +21,7 @@ class LoginView extends StatelessWidget {
       appBar: AppBar(
         title: const Text("登录"),
       ),
-      body: const _LoginViewBody(),
+      body: const _LoginViewBody()
     );
   }
 }
@@ -34,65 +36,37 @@ class _LoginViewBody extends StatefulWidget {
 
 class _LoginViewBodyState extends State<_LoginViewBody> {
 
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-        padding: const EdgeInsets.all(25),
-        child: ListView(
-          children: [
-            const SizedBox(height: 20,),
-            const Text("账号密码登录",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
-            const SizedBox(height: 40,),
-            const TextField(
-              decoration: InputDecoration(
-                labelText: "账户",
-                hintText: "请输入您注册时的手机号",
-                prefixIcon: Icon(Icons.people),
-                enabledBorder: UnderlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12,),
-            const TextField(
-              obscureText: true,
-              decoration: InputDecoration(
-                  labelText: "密码",
-                  hintText: "请输入密码",
-                  prefixIcon: Icon(Icons.key),
-                  enabledBorder: UnderlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 20,),
-            const _LoginButton(),
-            const SizedBox(height: 10,),
-            const _RegisterButton(),
-            const SizedBox(height: 5,),
-            TextButton(
-                onPressed: (){},
-                child: const Text("我遇到了问题")
-            ),
-          ],
-        ),
-    );
+  void dispose() {
+    _phoneController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
-}
 
 
-
-class _LoginButton extends StatefulWidget {
-  const _LoginButton({super.key});
-
-  @override
-  State<_LoginButton> createState() => _LoginButtonState();
-}
-
-class _LoginButtonState extends State<_LoginButton> {
-
-  void checkLogin(){
+  Future<void> login() async {
     UserViewModel userViewModel = UserViewModel();
-    UserVo userVo = UserVo(id: "001",name: "测试用户",phone: "13255911234",signature: "1234");
-    userViewModel.saveCurrentUserToLocalStorage(jsonEncode(userVo.toJson()));
-    toHomePage();
+    String phone = _phoneController.text;
+    String password = _passwordController.text;
+    Toastification toastification = Toastification(context: context);
+    toastification.showInfo("正在校验您的身份");
+    try {
+      Result result = await userViewModel.login(phone, password);
+      String msg = result.msg!;
+      if(result.code != 1){
+        toastification.showError(msg);
+        return;
+      }
+      UserVo userVo = UserVo(id: "001",name: "测试用户",phone: "13255911234",signature: "1234");
+      userViewModel.saveCurrentUserToLocalStorage(jsonEncode(userVo.toJson()));
+      toHomePage();
+    } catch (e) {
+      print(e);
+    }
   }
 
   void toHomePage(){
@@ -108,6 +82,61 @@ class _LoginButtonState extends State<_LoginButton> {
     }
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+        padding: const EdgeInsets.all(25),
+        child: ListView(
+          children: [
+            const SizedBox(height: 20,),
+            const Text("账号密码登录",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
+            const SizedBox(height: 40,),
+            TextField(
+              controller: _phoneController,
+              decoration: const InputDecoration(
+                labelText: "账户",
+                hintText: "请输入您注册时的手机号",
+                prefixIcon: Icon(Icons.people),
+                enabledBorder: UnderlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12,),
+            TextField(
+              obscureText: true,
+              controller: _passwordController,
+              decoration: const InputDecoration(
+                  labelText: "密码",
+                  hintText: "请输入密码",
+                  prefixIcon: Icon(Icons.key),
+                  enabledBorder: UnderlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 20,),
+            _LoginButton(login: login,),
+            const SizedBox(height: 10,),
+            const _RegisterButton(),
+            const SizedBox(height: 5,),
+            TextButton(
+                onPressed: (){},
+                child: const Text("我遇到了问题")
+            ),
+          ],
+        ),
+    );
+  }
+}
+
+
+
+class _LoginButton extends StatelessWidget {
+  const _LoginButton({super.key, required this.login,});
+
+  final Function login;
+
+  // 这里有个坑, 你不能直接使用父组件传过来的方法，不然会直接调用
+  void _login(){
+    login();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +144,7 @@ class _LoginButtonState extends State<_LoginButton> {
       width: MediaQuery.of(context).size.width,
       height: 55,
       child: ElevatedButton(
-        onPressed: checkLogin,
+        onPressed: _login,
         style: ButtonStyle(
           shape: MaterialStateProperty.all(
               RoundedRectangleBorder(
@@ -131,6 +160,7 @@ class _LoginButtonState extends State<_LoginButton> {
     );
   }
 }
+
 
 class _RegisterButton extends StatefulWidget {
   const _RegisterButton({super.key});
