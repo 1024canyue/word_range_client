@@ -1,4 +1,12 @@
+import "dart:io";
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// 页面布局
+import "package:word_range_client/pages/PhoneView.dart";
+import "package:word_range_client/pages/PadView.dart";
+import "package:word_range_client/pages/WindowsView.dart";
 
 class TopButtons extends StatelessWidget {
   const TopButtons({super.key});
@@ -10,13 +18,52 @@ class TopButtons extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          _TopButtonItem(icon: Icons.output,onPressed: (){},),
+          const _LogoutButton(),
           _TopButtonItem(icon: Icons.settings,onPressed: (){},),
         ],
       ),
     );
   }
 }
+
+class _LogoutButton extends StatefulWidget {
+  const _LogoutButton({super.key});
+
+  @override
+  State<_LogoutButton> createState() => _LogoutButtonState();
+}
+
+class _LogoutButtonState extends State<_LogoutButton> {
+
+  Future<void> _logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    prefs.remove("currentUser");
+    prefs.remove("token");
+    _toWelcomePage();
+  }
+
+  void _toWelcomePage(){
+    if(Platform.isAndroid){
+      final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
+      if(isMobileLayout){
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PhoneView()));
+      }else{
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PadView()));
+      }
+    }else{   // 目前只支持安卓、Windows
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const WindowsView()));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _TopButtonItem(
+      icon: Icons.logout,
+      onPressed: _logout,
+    );
+  }
+}
+
 
 class _TopButtonItem extends StatelessWidget {
   const _TopButtonItem({super.key, required this.icon, this.onPressed});

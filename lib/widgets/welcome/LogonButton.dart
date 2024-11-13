@@ -1,7 +1,19 @@
 import 'package:flutter/material.dart';
 
-class LogonButton extends StatelessWidget {
+import 'package:word_range_client/pages/general/RegisterView.dart';
+
+class LogonButton extends StatefulWidget {
   const LogonButton({super.key});
+
+  @override
+  State<LogonButton> createState() => _LogonButtonState();
+}
+
+class _LogonButtonState extends State<LogonButton> {
+
+  void _toRegisterPage(){
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const RegisterView()));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -9,7 +21,7 @@ class LogonButton extends StatelessWidget {
       height: 70,
       width: 300,
       child: ElevatedButton(
-        onPressed: (){},
+        onPressed: _toRegisterPage,
         style: ButtonStyle(
             shape: MaterialStateProperty.all(
                 RoundedRectangleBorder(
