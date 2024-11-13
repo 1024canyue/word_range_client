@@ -21,7 +21,7 @@ class GlobalThemData {
     onPrimary: Color(0xff278abf),
     secondary: Color(0xff00b86b),
     onSecondary: Color(0xff00b86b),
-    error: Color(0xfff45078),
+    error: Color(0xffd86f8b),
     onError: Color(0xfff6416c),
     background: Colors.white,
     onBackground: Colors.white,

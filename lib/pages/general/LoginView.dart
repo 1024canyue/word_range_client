@@ -53,16 +53,16 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
     String phone = _phoneController.text;
     String password = _passwordController.text;
     Toastification toastification = Toastification(context: context);
-    toastification.showInfo("正在校验您的身份");
     try {
       Result result = await userViewModel.login(phone, password);
-      String msg = result.msg!;
       if(result.code != 1){
+        String msg = result.msg!;
         toastification.showError(msg);
         return;
       }
       UserVo userVo = UserVo(id: "001",name: "测试用户",phone: "13255911234",signature: "1234");
       userViewModel.saveCurrentUserToLocalStorage(jsonEncode(userVo.toJson()));
+      toastification.showSuccess("欢迎您！");
       toHomePage();
     } catch (e) {
       print(e);
