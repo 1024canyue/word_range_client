@@ -3,6 +3,7 @@ import "package:word_range_client/pojo/Result.dart";
 import 'package:word_range_client/repositories/HttpService.dart';
 
 import '../pojo/dto/LoginDto.dart';
+import '../pojo/dto/UserDto.dart';
 
 class UserRepository{
   static String get _serverUrl => RepositoryConfig().serverUrl;
@@ -16,6 +17,16 @@ class UserRepository{
       return result;
     }catch(e){
       throw Exception('登录失败: $e');
+    }
+  }
+
+  static Future<Result> register(String name, String phone, String password) async {
+    var userDtoJson = UserDto(name: name, phone: phone, password: password).toJson();
+    try{
+      Result result = await _httpService.post('apiV1/user/logon', userDtoJson);
+      return result;
+    }catch(e){
+      throw Exception('注册失败: $e');
     }
   }
 

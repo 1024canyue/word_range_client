@@ -41,5 +41,9 @@ class UserViewModel {
     return result;
   }
 
+  Future<Result> register(String name, String phone, String password) async{
+    return await UserRepository.register(name, phone, password);
+  }
+
 
 }

@@ -1,6 +1,11 @@
 import 'dart:ffi';
 
 import 'package:flutter/material.dart';
+import 'package:word_range_client/pojo/Result.dart';
+import 'package:word_range_client/widgets/general/Toastification.dart';
+
+import '../../viewModels/UserViewModel.dart';
+
 
 class RegisterView extends StatelessWidget {
   const RegisterView({super.key});
@@ -27,6 +32,50 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
 
   bool consentAgreement = false;
 
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _rePasswordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _rePasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> register() async {
+    UserViewModel userViewModel = UserViewModel();
+    Toastification toastification = Toastification(context: context);
+    String name = _nameController.text;
+    String phone = _phoneController.text;
+    String password = _passwordController.text;
+    String rePassword = _rePasswordController.text;
+
+    try{
+      Result result = await userViewModel.register(name, phone, password);
+      if(result.code != 1){
+        String msg = result.msg!;
+        toastification.showError(msg);
+        return;
+      }
+      toastification.showSuccess("注册成功，请登录");
+    }catch(e){
+      print(e);
+      toastification.showError("网络错误");
+    }
+
+
+
+    if(password != rePassword){
+      toastification.showError("两次密码输入的不一致");
+      return;
+    }
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -36,34 +85,38 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
           const SizedBox(height: 20,),
           const Text("注册新账号",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
           const SizedBox(height: 40,),
-          const TextField(
-            decoration: InputDecoration(
+          TextField(
+            controller: _nameController,
+            decoration: const InputDecoration(
               labelText: "用户名",
               hintText: "这将作为您的昵称",
               prefixIcon: Icon(Icons.people),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
-          const TextField(
-            decoration: InputDecoration(
+          TextField(
+            controller: _phoneController,
+            decoration: const InputDecoration(
               labelText: "手机号",
               hintText: "请输入您的手机号",
               prefixIcon: Icon(Icons.phone),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
-          const TextField(
+          TextField(
+            controller: _passwordController,
             obscureText: true,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: "密码",
               hintText: "请输入密码",
               prefixIcon: Icon(Icons.key),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
-          const TextField(
+          TextField(
+            controller: _rePasswordController,
             obscureText: true,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: "确认密码",
               hintText: "再次输入你的密码",
               prefixIcon: Icon(Icons.password),
@@ -90,7 +143,7 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
               ],
             ),
           ),
-          _RegisterButton(enable: consentAgreement,),
+          _RegisterButton(enable: consentAgreement,register: register,),
         ],
       ) ,
     );
@@ -98,8 +151,13 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
 }
 
 class _RegisterButton extends StatefulWidget {
-  const _RegisterButton({super.key, this.enable = true});
+  const _RegisterButton({super.key, this.enable = true, required this.register});
   final bool enable;
+  final Function register;
+
+  void _register(){
+    register();
+  }
 
   @override
   State<_RegisterButton> createState() => _RegisterButtonState();
@@ -114,7 +172,7 @@ class _RegisterButtonState extends State<_RegisterButton> {
       child: IgnorePointer(
         ignoring: ! widget.enable,
         child: ElevatedButton(
-          onPressed: (){},
+          onPressed: widget._register,
           style: ButtonStyle(
             shape: MaterialStateProperty.all(
                 RoundedRectangleBorder(

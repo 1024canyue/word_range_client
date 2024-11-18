@@ -60,6 +60,7 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
         toastification.showError(msg);
         return;
       }
+      // TODO: 这里再次访问接口 拿到用户信息 保存 ；Token也没保存
       UserVo userVo = UserVo(id: "001",name: "测试用户",phone: "13255911234",signature: "1234");
       userViewModel.saveCurrentUserToLocalStorage(jsonEncode(userVo.toJson()));
       toastification.showSuccess("欢迎您！");
