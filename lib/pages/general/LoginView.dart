@@ -13,22 +13,28 @@ import '../../pojo/Result.dart';
 import '../../pojo/vo/UserVo.dart';
 
 class LoginView extends StatelessWidget {
-  const LoginView({super.key});
-
+  const LoginView({super.key, this.phone = "", this.password = ""});
+  
+  final String phone;
+  final String password;
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("登录"),
       ),
-      body: const _LoginViewBody()
+      body: _LoginViewBody(phone: phone,password: password,)
     );
   }
 }
 
 
 class _LoginViewBody extends StatefulWidget {
-  const _LoginViewBody({super.key});
+  const _LoginViewBody({super.key, required this.phone, required this.password});
+
+  final String phone;
+  final String password;
 
   @override
   State<_LoginViewBody> createState() => _LoginViewBodyState();
@@ -39,6 +45,13 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+
+  @override
+  void initState(){
+    super.initState();
+    _phoneController.text = widget.phone;
+    _passwordController.text = widget.password;
+  }
 
   @override
   void dispose() {

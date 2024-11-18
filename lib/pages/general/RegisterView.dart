@@ -1,6 +1,5 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
+import 'package:word_range_client/pages/general/LoginView.dart';
 import 'package:word_range_client/pojo/Result.dart';
 import 'package:word_range_client/widgets/general/Toastification.dart';
 
@@ -54,6 +53,12 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
     String password = _passwordController.text;
     String rePassword = _rePasswordController.text;
 
+
+    if(password != rePassword){
+      toastification.showError("两次密码输入的不一致");
+      return;
+    }
+
     try{
       Result result = await userViewModel.register(name, phone, password);
       if(result.code != 1){
@@ -62,18 +67,18 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
         return;
       }
       toastification.showSuccess("注册成功，请登录");
+      toLoginPage(phone,password);
     }catch(e){
       print(e);
       toastification.showError("网络错误");
     }
 
+  }
 
-
-    if(password != rePassword){
-      toastification.showError("两次密码输入的不一致");
-      return;
-    }
-
+  void toLoginPage(String phone,String password){
+    Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (context) => LoginView(phone: phone,password: password,))
+    );
   }
 
   @override
