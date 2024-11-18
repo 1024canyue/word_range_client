@@ -38,11 +38,28 @@ class UserViewModel {
 
   Future<Result> login(String phone, String password) async{
     Result result = await UserRepository.login(phone, password);
+    if(result.code == 1){  // 登录成功
+      // 保存登录凭据
+      String token = result.data!["token"];
+      final prefs = await SharedPreferences.getInstance();
+      prefs.setString("token", token);
+      prefs.setString("password", password);
+
+      // 在本地保存缓存中的用户信息
+      Result re = await UserRepository.getUserByToken(token);
+      if(re.code == 1){
+        saveCurrentUserToLocalStorage(json.encode(re.data!));
+      }else{
+        throw Exception("从缓存获取登录信息失败，请重试");
+      }
+
+    }
     return result;
   }
 
   Future<Result> register(String name, String phone, String password) async{
-    return await UserRepository.register(name, phone, password);
+    Result result = await UserRepository.register(name, phone, password);
+    return result;
   }
 
 

@@ -8,6 +8,16 @@ class HttpService {
 
   HttpService(this._baseUrl);
 
+  // Future<void> refreshJwt() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   var phone = prefs.getString("phone");
+  //   var password = prefs.getString("password");
+  //   if(phone == null || password == null){
+  //     return;
+  //   }
+  //   UserRepository.login(phone, password);
+  // }
+
   Future<Result> post(String path, Map<String, dynamic> body, {Map<String, String>? headers}) async {
     var url = Uri.parse('$_baseUrl/$path');
     var jsonBody = jsonEncode(body);
@@ -24,4 +34,26 @@ class HttpService {
       throw Exception('网路错误:${response.statusCode}');
     }
   }
+
+  Future<Result> get(String path, {Map<String, dynamic>? queryParameters, Map<String, String>? headers}) async {
+    Uri url;
+    if(queryParameters == null){
+      url = Uri.parse('$_baseUrl/$path');
+    }else{
+      url = Uri.parse('$_baseUrl/$path').replace(queryParameters: queryParameters);
+    }
+    final defaultHeaders = headers ?? {};
+
+    print("URL:$url;header:$defaultHeaders");
+
+    final response = await http.get(url, headers: defaultHeaders);
+
+    if (response.statusCode == 200) {
+      Utf8Decoder decoder = Utf8Decoder();
+      return Result.fromJson(jsonDecode(decoder.convert(response.bodyBytes)));
+    } else {
+      throw Exception('网络错误:${response.statusCode}');
+    }
+  }
+
 }

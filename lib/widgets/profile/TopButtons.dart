@@ -2,10 +2,9 @@ import "dart:io";
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import "package:word_range_client/pages/PadView.dart";
 // 页面布局
 import "package:word_range_client/pages/PhoneView.dart";
-import "package:word_range_client/pages/PadView.dart";
 import "package:word_range_client/pages/WindowsView.dart";
 
 class TopButtons extends StatelessWidget {
@@ -39,6 +38,7 @@ class _LogoutButtonState extends State<_LogoutButton> {
     final prefs = await SharedPreferences.getInstance();
     prefs.remove("currentUser");
     prefs.remove("token");
+    prefs.remove("password");
     _toWelcomePage();
   }
 

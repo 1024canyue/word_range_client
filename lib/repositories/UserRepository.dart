@@ -9,6 +9,8 @@ class UserRepository{
   static String get _serverUrl => RepositoryConfig().serverUrl;
   static final HttpService _httpService = HttpService(_serverUrl);
 
+
+
   static Future<Result> login(String phone, String password) async {
     var loginDtoJson = LoginDto(phone: phone, password: password).toJson();
     try{
@@ -27,6 +29,16 @@ class UserRepository{
       return result;
     }catch(e){
       throw Exception('注册失败: $e');
+    }
+  }
+
+  static Future<Result> getUserByToken(String jwt) async {
+    Map<String,String> headers = { "JWT" : jwt };
+    try{
+      Result result = await _httpService.get("apiV1/user/ByJwt",headers: headers);
+      return result;
+    }catch(e){
+      throw Exception(e);
     }
   }
 

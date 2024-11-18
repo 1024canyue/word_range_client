@@ -1,19 +1,48 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
 
-class Greetings extends StatelessWidget {
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:word_range_client/pojo/vo/UserVo.dart';
+
+class Greetings extends StatefulWidget {
   const Greetings(
       {
         super.key,
-        this.name = "游客1234",
         this.greeting = "美好的一天从这里开始",
         this.userNameSize = 37.0,
         this.greetingSize = 19.0
       });
 
-  final String name;
   final String greeting;
   final double userNameSize;
   final double greetingSize;
+
+  @override
+  State<Greetings> createState() => _GreetingsState();
+}
+
+class _GreetingsState extends State<Greetings> {
+  String name = "";
+
+  @override
+  void initState() {
+    super.initState();
+    // 组件初始化时尝试解析用户信息
+    _updateUserName();
+  }
+
+  Future<void> _updateUserName() async {
+    final prefs = await SharedPreferences.getInstance();
+    final userJson = prefs.getString("currentUser");
+    if (userJson != null) {
+      UserVo user = UserVo.fromJson(json.decode(userJson));
+      setState(() {
+        name = user.name!;
+      });
+    }
+
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -29,18 +58,18 @@ class Greetings extends StatelessWidget {
                 "Hi ",
                 style: TextStyle(
                     fontWeight: FontWeight.w400,
-                    fontSize: userNameSize - 10,
+                    fontSize: widget.userNameSize - 10,
                     color: Theme.of(context).primaryColor),
               ),
               Text(
                 name,
                 style:
-                  TextStyle(fontWeight: FontWeight.w500, fontSize: userNameSize),
+                TextStyle(fontWeight: FontWeight.w500, fontSize: widget.userNameSize),
               ),
             ],
           ),
           Text(
-            greeting,
+            widget.greeting,
             style: const TextStyle(fontWeight: FontWeight.w200, fontSize: 19),
           ),
         ],
@@ -48,3 +77,4 @@ class Greetings extends StatelessWidget {
     );
   }
 }
+
