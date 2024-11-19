@@ -22,8 +22,8 @@ class _LoginButtonState extends State<LoginButton> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 70,
-      width: 300,
+      height: MediaQuery.of(context).size.height * 0.08,
+      width: MediaQuery.of(context).size.width * 0.7,
       child: ElevatedButton(
         onPressed: toLoginPage,
         style: ButtonStyle(
