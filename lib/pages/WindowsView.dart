@@ -1,7 +1,12 @@
+import "package:flutter_bloc/flutter_bloc.dart";
+
+import "../bloc/UserBloc.dart";
 import "../config/GlobalThemData.dart";
 import 'package:flutter/material.dart';
 
 // Windows平台
+import "../pojo/vo/UserVo.dart";
+import "general/GeneralWelcome.dart";
 import "windows/WindowsHome.dart";
 import "windows/WindowsEvent.dart";
 import "windows/WindowsProfile.dart";
@@ -14,6 +19,13 @@ class WindowsView extends StatefulWidget {
 }
 
 class _WindowsViewState extends State<WindowsView> {
+
+  @override
+  void initState() {
+    super.initState();
+    BlocProvider.of<UserBloc>(context).add(LoadUser());
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -24,14 +36,47 @@ class _WindowsViewState extends State<WindowsView> {
   }
 }
 
+
 class _Tabs extends StatefulWidget {
   const _Tabs({super.key});
 
   @override
-  State<_Tabs> createState() => _TabState();
+  State<_Tabs> createState() => _TabsState();
 }
 
-class _TabState extends State<_Tabs> with SingleTickerProviderStateMixin {
+class _TabsState extends State<_Tabs> {
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<UserBloc, UserState>(
+      builder: (context,state){
+        if (state is UserLoading) {
+          return const CircularProgressIndicator();
+        } else if (state is UserLoaded) {
+          final userViewModel = state.userViewModel;
+          UserVo? currentUser = userViewModel.currentUser;
+          // 若未登录
+          if(currentUser == null){
+            return const GeneralWelcome();
+          }
+          return const _TabView();
+        } else {
+          return Container();
+        }
+      },
+    );
+  }
+}
+
+
+
+class _TabView extends StatefulWidget {
+  const _TabView({super.key});
+
+  @override
+  State<_TabView> createState() => _TabViewState();
+}
+
+class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   int _currentIndex = 0;  // 存储选中了哪一个页面
