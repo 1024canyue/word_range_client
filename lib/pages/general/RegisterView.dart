@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:word_range_client/pages/general/LoginView.dart';
 import 'package:word_range_client/pojo/Result.dart';
 import 'package:word_range_client/widgets/general/Toastification.dart';
+import 'package:word_range_client/pages/general/UserAgreement.dart';
 
 import '../../viewModels/UserViewModel.dart';
 
@@ -81,6 +82,12 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
     );
   }
 
+  void toUserAgreementPage(){
+    Navigator.of(context).push(MaterialPageRoute(
+        builder: (context) => const UserAgreement())
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -142,7 +149,7 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
                 ),
                 const Text("我已阅读并同意"),
                 TextButton(
-                    onPressed: (){},
+                    onPressed: toUserAgreementPage,
                     child: const Text("《用户协议》")
                 )
               ],
