@@ -141,6 +141,7 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
               children: [
                 Checkbox(
                     value: consentAgreement,
+                    checkColor: Theme.of(context).colorScheme.background,
                     onChanged: (value){
                       setState(() {
                         consentAgreement = ! consentAgreement;
