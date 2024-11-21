@@ -6,7 +6,7 @@ import "../config/GlobalThemData.dart";
 // 安卓手机
 import "general/GeneralWelcome.dart";
 import "phone/PhoneHome.dart";
-import "phone/PhoneEvent.dart";
+import "general/EventPageView.dart";
 import "phone/PhoneProfile.dart";
 
 class PhoneView extends StatefulWidget {
@@ -79,7 +79,7 @@ class _TabsViewState extends State<_TabsView> with SingleTickerProviderStateMixi
   int _currentIndex = 0;  // 存储选中了哪一个页面
   final List<Widget> _pages = [
     const PhoneHome(),
-    const PhoneEvent(),
+    const EventPageView(),
     const PhoneProfile(),
   ];
 

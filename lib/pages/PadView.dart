@@ -7,7 +7,7 @@ import "../config/GlobalThemData.dart";
 // 安卓平板
 import "general/GeneralWelcome.dart";
 import "pad/PadHome.dart";
-import "pad/PadEvent.dart";
+import "general/EventPageView.dart";
 import "pad/PadProfile.dart";
 
 class PadView extends StatefulWidget {
@@ -81,7 +81,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
   int _currentIndex = 0;  // 存储选中了哪一个页面
   final List<Widget> _pages = [
     const PadHome(),
-    const PadEvent(),
+    const EventPageView(),
     const PadProfile(),
   ];
 

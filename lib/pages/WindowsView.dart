@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import "../pojo/vo/UserVo.dart";
 import "general/GeneralWelcome.dart";
 import "windows/WindowsHome.dart";
-import "windows/WindowsEvent.dart";
+import "general/EventPageView.dart";
 import "windows/WindowsProfile.dart";
 
 class WindowsView extends StatefulWidget {
@@ -82,7 +82,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
   int _currentIndex = 0;  // 存储选中了哪一个页面
   final List<Widget> _pages = [
     const WindowsHome(),
-    const WindowsEvent(),
+    const EventPageView(),
     const WindowsProfile(),
   ];
   final List<String> _pageName = [
