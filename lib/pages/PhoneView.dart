@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import "package:word_range_client/pojo/vo/UserVo.dart";
+
 import "../bloc/UserBloc.dart";
 import "../config/GlobalThemData.dart";
+import "general/EventPageView.dart";
 // 安卓手机
 import "general/GeneralWelcome.dart";
 import "phone/PhoneHome.dart";
-import "general/EventPageView.dart";
 import "phone/PhoneProfile.dart";
 
 class PhoneView extends StatefulWidget {
@@ -102,7 +103,7 @@ class _TabsViewState extends State<_TabsView> with SingleTickerProviderStateMixi
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child:  PageView(
+        child: PageView(
           controller: _pageController,
           onPageChanged: (index){
             setState(() {
