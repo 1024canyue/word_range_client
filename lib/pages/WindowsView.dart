@@ -1,14 +1,13 @@
+import 'package:flutter/material.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
 
 import "../bloc/UserBloc.dart";
 import "../config/GlobalThemData.dart";
-import 'package:flutter/material.dart';
-
 // Windows平台
 import "../pojo/vo/UserVo.dart";
+import "general/EventPageView.dart";
 import "general/GeneralWelcome.dart";
 import "windows/WindowsHome.dart";
-import "general/EventPageView.dart";
 import "windows/WindowsProfile.dart";
 
 class WindowsView extends StatefulWidget {
@@ -128,6 +127,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
             minWidth: 80,
             selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
             selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            indicatorColor: Theme.of(context).colorScheme.primary,
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(
                 padding: EdgeInsets.fromLTRB(0, 5, 0, 0),

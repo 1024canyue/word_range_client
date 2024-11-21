@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import "package:flutter_bloc/flutter_bloc.dart";
-import "../bloc/UserBloc.dart";
-import "../pojo/vo/UserVo.dart";
-import "../config/GlobalThemData.dart";
 
+import "../bloc/UserBloc.dart";
+import "../config/GlobalThemData.dart";
+import "../pojo/vo/UserVo.dart";
+import "general/EventPageView.dart";
 // 安卓平板
 import "general/GeneralWelcome.dart";
 import "pad/PadHome.dart";
-import "general/EventPageView.dart";
 import "pad/PadProfile.dart";
 
 class PadView extends StatefulWidget {
@@ -120,6 +120,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
             minWidth: 110,
             selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
             selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            indicatorColor: Theme.of(context).colorScheme.primary,
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(
                 padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
