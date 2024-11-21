@@ -1,41 +1,98 @@
 import 'package:flutter/material.dart';
+import 'package:word_range_client/pojo/vo/EventItemVo.dart';
 
+class EventItem extends StatefulWidget {
+  const EventItem({super.key, required this.eventItemVo,});
 
-class EventItems extends StatefulWidget {
-  const EventItems({super.key});
+  final EventItemVo eventItemVo;
+
 
   @override
-  State<EventItems> createState() => _EventItemsState();
+  State<EventItem> createState() => _EventItemState();
 }
 
-class _EventItemsState extends State<EventItems> {
+class _EventItemState extends State<EventItem> {
+
+  Widget _initRemainingDaysTips(){
+    int? remainingDays = widget.eventItemVo.remainingDays;
+    if(remainingDays != null){
+      return _RemainingDaysTips(remainingDay: remainingDays);
+    }
+    return const SizedBox();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Card(
+      shape: RoundedRectangleBorder(              // 形状
+          borderRadius: BorderRadius.circular(10)   // 圆角
+      ),
+      elevation: 7,
+      child: Column(
+        children: [
+          Stack(
+            children: [
+              AspectRatio(
+                aspectRatio: 16/9,   // 16:9
+                child: Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: NetworkImage(widget.eventItemVo.imageUrl!,)
+                      )
+                  ),
+                ),
+              ),
+              _initRemainingDaysTips(),
+            ],
+          ),
+          ListTile(
+            title: Text(
+              widget.eventItemVo.title,
+              style: const TextStyle(fontWeight: FontWeight.w500),
+            ),
+            subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
+          )
+        ],
+      )
+    );
   }
 }
 
+/// 剩余天数的提示
+// 后续它应该是有状态的
+class _RemainingDaysTips extends StatelessWidget {
+  const _RemainingDaysTips({super.key, required this.remainingDay});
 
-class _EventItem extends StatefulWidget {
-  const _EventItem({super.key, required this.imgPath, required this.title, required this.subTitle, this.remainingDays, this.rountName});
+  final int remainingDay;
 
-  final String imgPath;
-  final String title;
-  final String subTitle;
-  final int? remainingDays;
-  final int? rountName;
-
-
-  @override
-  State<_EventItem> createState() => _EventItemState();
-}
-
-class _EventItemState extends State<_EventItem> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Positioned(
+        bottom: 10,
+        right: 10,
+        child: Container(
+          width: 88,
+          height: 28,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: remainingDay <= 5 ?
+            Theme.of(context).colorScheme.error:
+            Theme.of(context).colorScheme.primary,
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Text(
+            "剩余$remainingDay天",
+            style: TextStyle(
+                color: Theme.of(context).colorScheme.background
+            ) ,
+          ),
+        )
+    );
   }
 }
+
 
 
 

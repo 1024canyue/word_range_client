@@ -12,13 +12,17 @@ class EventItemVo {
   @JsonKey(name: "id")
   String id;
 
-  ///活动剩余时间
+  ///背景图片地址
+  @JsonKey(name: "imageUrl")
+  String? imageUrl;
+
+  ///活动剩余天数
   @JsonKey(name: "remainingDays")
   int? remainingDays;
 
-  ///路由名称，页面的路由
+  /// 跳转的页面名称
   @JsonKey(name: "rountName")
-  String? rountName;
+  int? rountName;
 
   ///子标题，活动描述
   @JsonKey(name: "subTitle")
@@ -30,6 +34,7 @@ class EventItemVo {
 
   EventItemVo({
     required this.id,
+    this.imageUrl,
     this.remainingDays,
     this.rountName,
     required this.subTitle,
