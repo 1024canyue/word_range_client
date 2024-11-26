@@ -1,5 +1,5 @@
 <div align="center">
-<img src=".\windows\runner\resources\app_icon.ico" width="120" height="120" alt="logo" />
+<img src="https://gitee.com/canyue2048/word_range_client/raw/001/windows/runner/resources/app_icon.ico" width="120" height="120" alt="logo" />
 <p>单词靶场 v0.0.1</p>
 </div> 
 
@@ -25,7 +25,7 @@ APP支持安卓手机、平板、Windows PC三端使用，根据艾宾浩斯记�
 - 主要功能页面展示
 
 <div align="center">
-<img src=".\assets\doc\images\preview_phone.jpg" />
+<img src="https://gitee.com/canyue2048/word_range_client/raw/001/assets/doc/images/preview_phone.jpg" />
 </div>
 
 - 支持Pad手写笔输入
