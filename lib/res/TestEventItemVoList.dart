@@ -1,6 +1,6 @@
 import '../pojo/vo/EventItemVo.dart';
 
-/// TODO:接口实现前，这是活动页面的测试数据，接口将在2阶段实现
+/// TODO:接口实现前，这是活动页面的测试数据，接口将在V0.1.x 或 0.2.x实现
 
 List<EventItemVo> testEventItemVoData = [
   EventItemVo(
