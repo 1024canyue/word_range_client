@@ -121,7 +121,10 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
               ),
             ),
             const SizedBox(height: 20,),
-            _LoginButton(login: login,),
+            Hero(
+                tag: "ApplyButton",
+                child: _LoginButton(login: login,)
+            ),
             const SizedBox(height: 10,),
             const _RegisterButton(),
             const SizedBox(height: 5,),
