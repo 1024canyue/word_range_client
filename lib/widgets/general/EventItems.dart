@@ -21,13 +21,25 @@ class _EventItemState extends State<EventItem> {
     return const SizedBox();
   }
 
+  DecorationImage _initImage(){
+    return widget.eventItemVo.imageUrl == null ?
+    const DecorationImage(
+        fit: BoxFit.cover,
+        image: AssetImage("assets/images/Default_event_picture.png")
+    ):
+    DecorationImage(
+        fit: BoxFit.cover,
+        image: NetworkImage(widget.eventItemVo.imageUrl!)
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(              // 形状
-          borderRadius: BorderRadius.circular(10)   // 圆角
+          borderRadius: BorderRadius.circular(15)   // 圆角
       ),
-      elevation: 7,
+      elevation: 3,
       child: Column(
         children: [
           Stack(
@@ -36,11 +48,8 @@ class _EventItemState extends State<EventItem> {
                 aspectRatio: 16/9,   // 16:9
                 child: Container(
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: NetworkImage(widget.eventItemVo.imageUrl!,)
-                      )
+                      borderRadius: BorderRadius.circular(15),
+                      image: _initImage()
                   ),
                 ),
               ),
@@ -92,6 +101,33 @@ class _RemainingDaysTips extends StatelessWidget {
     );
   }
 }
+
+
+class WeeklyTrend extends StatelessWidget {
+  const  WeeklyTrend({super.key});
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15)
+      ),
+      elevation: 3,
+      child: SizedBox(
+        height: 20,
+        child: Column(
+          children: [
+
+          ]
+        )
+      ),
+    );
+  }
+}
+
+
 
 
 

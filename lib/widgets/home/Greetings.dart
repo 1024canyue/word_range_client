@@ -40,7 +40,6 @@ class _GreetingsState extends State<Greetings> {
         name = user.name!;
       });
     }
-
   }
 
 

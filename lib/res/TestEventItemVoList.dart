@@ -10,6 +10,11 @@ List<EventItemVo> testEventItemVoData = [
       imageUrl: "https://www.itying.com/images/flutter/1.png"
   ),
   EventItemVo(
+    id: "4",
+    title:"没图的活动",
+    subTitle: "要是后端传递无图数据，将展示默认图",
+  ),
+  EventItemVo(
       id: "2",
       title:"早起打卡",
       subTitle: "每日打卡，朝气满满",
@@ -36,11 +41,5 @@ List<EventItemVo> testEventItemVoData = [
       remainingDays: 14,
       imageUrl: "https://www.itying.com/images/flutter/5.png"
   ),
-  // EventItemVo(
-  //     id: "4",
-  //     title:"没图的活动",
-  //     subTitle: "测试活动、测试活动、测试活动",
-  //     remainingDays: 100,
-  // ),
 
 ];

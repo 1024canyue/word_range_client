@@ -6,6 +6,36 @@ class UserProfile extends StatelessWidget {
   final String userAvatarUrl;
   final String userSignature;
 
+  CircleAvatar _initImage(){
+    return userAvatarUrl == "" ?
+    const CircleAvatar(
+      radius: 40,
+      backgroundImage: AssetImage("assets/images/Default_head.png"),
+    ):
+    CircleAvatar(
+      radius: 40,
+      backgroundImage: NetworkImage(userAvatarUrl),
+    );
+  }
+
+  Widget _initUserSignature(){
+    return userSignature == "" ?
+    const Text(
+      "这个人很懒，什么都没有留下",
+      style: TextStyle(
+          fontSize: 13,fontWeight: FontWeight.w300,
+          color: Colors.grey
+      ),
+    ):
+    Text(
+      userSignature,
+      style: const TextStyle(
+          fontSize: 13,fontWeight: FontWeight.w300,
+          color: Colors.grey
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -15,10 +45,7 @@ class UserProfile extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              CircleAvatar(
-                radius: 40,
-                backgroundImage: NetworkImage(userAvatarUrl),
-              ),
+              _initImage(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(15, 0, 0, 0),
                 child: Column(
@@ -26,13 +53,7 @@ class UserProfile extends StatelessWidget {
                   children: [
                     Text(userName,style: const TextStyle(fontSize: 31,fontWeight: FontWeight.w500),),
                     const SizedBox(height: 4,),
-                    Text(
-                      userSignature,
-                      style: const TextStyle(
-                          fontSize: 13,fontWeight: FontWeight.w300,
-                          color: Colors.grey
-                      ),
-                    ),
+                    _initUserSignature(),
                   ],
                 ),
               )
