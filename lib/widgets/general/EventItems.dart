@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:word_range_client/pojo/vo/EventItemVo.dart';
 
+import '../../pages/general/EventDetailView.dart';
+
 class EventItem extends StatefulWidget {
   const EventItem({super.key, required this.eventItemVo,});
 
@@ -33,6 +35,15 @@ class _EventItemState extends State<EventItem> {
     );
   }
 
+  void toEventDetailPage(){
+    // TODO:到时候这里 判断也没有 rountName，决定跳转到哪个页面
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => EventDetailView(eventItemVo: widget.eventItemVo,)
+        )
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -40,30 +51,36 @@ class _EventItemState extends State<EventItem> {
           borderRadius: BorderRadius.circular(15)   // 圆角
       ),
       elevation: 3,
-      child: Column(
-        children: [
-          Stack(
-            children: [
-              AspectRatio(
-                aspectRatio: 16/9,   // 16:9
-                child: Container(
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: _initImage()
-                  ),
+      child: InkWell(
+        onTap: toEventDetailPage,
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                Hero(
+                    tag: "event_${widget.eventItemVo.id}_image",
+                    child: AspectRatio(
+                      aspectRatio: 16/9,   // 16:9
+                      child: Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            image: _initImage()
+                        ),
+                      ),
+                    )
                 ),
-              ),
-              _initRemainingDaysTips(),
-            ],
-          ),
-          ListTile(
-            title: Text(
-              widget.eventItemVo.title,
-              style: const TextStyle(fontWeight: FontWeight.w500),
+                _initRemainingDaysTips(),
+              ],
             ),
-            subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
-          )
-        ],
+            ListTile(
+              title: Text(
+                widget.eventItemVo.title,
+                style: const TextStyle(fontWeight: FontWeight.w500),
+              ),
+              subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
+            )
+          ],
+        ),
       )
     );
   }
@@ -115,11 +132,11 @@ class WeeklyTrend extends StatelessWidget {
           borderRadius: BorderRadius.circular(15)
       ),
       elevation: 3,
-      child: SizedBox(
+      child: const SizedBox(
         height: 20,
         child: Column(
           children: [
-
+            Text("假装这里有周趋势图")
           ]
         )
       ),
