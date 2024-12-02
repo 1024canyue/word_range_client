@@ -41,6 +41,7 @@ dependencies:
   json_annotation: ^4.9.0
   http: ^0.13.6
   toastification: ^2.0.0
+  fl_chart: ^0.36.4
 
 dev_dependencies:
   flutter_test:
