@@ -2,38 +2,50 @@ import 'package:flutter/material.dart';
 
 import '../../pojo/vo/EventItemVo.dart';
 import '../../res/TestEventDetaiData.dart';
+import '../../widgets/general/MsgDialog.dart';
 import '../../widgets/general/Toastification.dart';
 
-class EventDetailView extends StatelessWidget {
+class EventDetailView extends StatefulWidget {
   const EventDetailView({super.key, required this.eventItemVo});
 
   final EventItemVo eventItemVo;
 
   @override
+  State<EventDetailView> createState() => _EventDetailViewState();
+}
+
+class _EventDetailViewState extends State<EventDetailView> {
+  Future<void> showConfirmationDialog() async {
+    MsgDialog dialog = MsgDialog(context);
+    Toastification toastification = Toastification(context: context);
+    bool? confirm = await dialog.showDefaultDialog("确认参加活动吗");
+    if(confirm == true){
+      toastification.showSuccess("这里就当参加成功了");
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text(eventItemVo.title),
-        ),
-        body: EventDetailViewBody(eventItemVo: eventItemVo,),
-        floatingActionButton: SizedBox(
-          width: MediaQuery.of(context).size.width * 0.55,
-          height: 50,
-          child: FloatingActionButton(
-            onPressed: (){
-              Toastification toastification = Toastification(context: context);
-              toastification.showSuccess("这里就当参加成功了");
-            },
-            child: Text(
-              "立即参加",
-              style: TextStyle(
-                  fontSize: 17,
-                  color: Theme.of(context).colorScheme.background
-              ),
+      appBar: AppBar(
+        title: Text(widget.eventItemVo.title),
+      ),
+      body: EventDetailViewBody(eventItemVo: widget.eventItemVo,),
+      floatingActionButton: SizedBox(
+        width: MediaQuery.of(context).size.width * 0.55,
+        height: 50,
+        child: FloatingActionButton(
+          onPressed: showConfirmationDialog,
+          child: Text(
+            "立即参加",
+            style: TextStyle(
+                fontSize: 17,
+                color: Theme.of(context).colorScheme.background
             ),
           ),
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

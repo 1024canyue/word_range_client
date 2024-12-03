@@ -6,6 +6,7 @@ import 'package:word_range_client/pages/PhoneView.dart';
 import 'package:word_range_client/pages/WindowsView.dart';
 import 'package:word_range_client/pages/general/RegisterView.dart';
 import 'package:word_range_client/viewModels/UserViewModel.dart';
+import 'package:word_range_client/widgets/general/MsgDialog.dart';
 import 'package:word_range_client/widgets/general/Toastification.dart';
 
 import '../../pojo/Result.dart';
@@ -91,6 +92,20 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
     }
   }
 
+  Future<void> showHelpDialog() async {
+    MsgDialog dialog = MsgDialog(context);
+    bool? confirm = await dialog.showAlertDialog(
+        "遇到问题？", "账户是您注册时填写的手机号。若您遗忘了您的密码，可以点击下方按钮找回",
+        "找回密码", "关闭");
+    if(confirm == true){
+      toRetrievePage();
+    }
+  }
+
+  void toRetrievePage(){
+    print("跳转至找回密码页面");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -129,7 +144,7 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
             const _RegisterButton(),
             const SizedBox(height: 5,),
             TextButton(
-                onPressed: (){},
+                onPressed: showHelpDialog,
                 child: const Text("我遇到了问题")
             ),
           ],
