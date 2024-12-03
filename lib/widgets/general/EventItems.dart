@@ -48,41 +48,41 @@ class _EventItemState extends State<EventItem> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: RoundedRectangleBorder(              // 形状
-          borderRadius: BorderRadius.circular(15)   // 圆角
-      ),
-      elevation: 3,
-      child: InkWell(
-        onTap: toEventDetailPage,
-        child: Column(
-          children: [
-            Stack(
-              children: [
-                Hero(
-                    tag: "event_${widget.eventItemVo.id}_image",
-                    child: AspectRatio(
-                      aspectRatio: 16/9,   // 16:9
-                      child: Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(15),
-                            image: _initImage()
-                        ),
-                      ),
-                    )
-                ),
-                _initRemainingDaysTips(),
-              ],
-            ),
-            ListTile(
-              title: Text(
-                widget.eventItemVo.title,
-                style: const TextStyle(fontWeight: FontWeight.w500),
-              ),
-              subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
-            )
-          ],
+        shape: RoundedRectangleBorder(              // 形状
+            borderRadius: BorderRadius.circular(15)   // 圆角
         ),
-      )
+        elevation: 3,
+        child: InkWell(
+          onTap: toEventDetailPage,
+          child: Column(
+            children: [
+              Stack(
+                children: [
+                  Hero(
+                      tag: "event_${widget.eventItemVo.id}_image",
+                      child: AspectRatio(
+                        aspectRatio: 16/9,   // 16:9
+                        child: Container(
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              image: _initImage()
+                          ),
+                        ),
+                      )
+                  ),
+                  _initRemainingDaysTips(),
+                ],
+              ),
+              ListTile(
+                title: Text(
+                  widget.eventItemVo.title,
+                  style: const TextStyle(fontWeight: FontWeight.w500),
+                ),
+                subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
+              )
+            ],
+          ),
+        )
     );
   }
 }

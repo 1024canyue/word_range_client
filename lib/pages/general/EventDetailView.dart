@@ -50,23 +50,103 @@ class _EventDetailViewState extends State<EventDetailView> {
   }
 }
 
-class EventDetailViewBody extends StatelessWidget {
+class EventDetailViewBody extends StatefulWidget {
   const EventDetailViewBody({super.key, required this.eventItemVo});
 
   final EventItemVo eventItemVo;
 
-  Image _initImage(){
-    return eventItemVo.imageUrl == null ?
-        Image.asset("assets/images/Default_event_picture.png",fit: BoxFit.cover,):
-        Image.network(eventItemVo.imageUrl!,fit: BoxFit.cover,);
+  @override
+  State<EventDetailViewBody> createState() => _EventDetailViewBodyState();
+}
+
+class _EventDetailViewBodyState extends State<EventDetailViewBody> {
+
+  late double _yOffset = 20;
+  bool _isLoading = true; // 新增一个布尔变量来跟踪加载状态
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(milliseconds: 600),(){
+      setState(() {
+        _yOffset = 0;
+        _isLoading = false;
+      });
+    });
   }
 
+  Image _initImage(){
+    return widget.eventItemVo.imageUrl == null ?
+    Image.asset("assets/images/Default_event_picture.png",fit: BoxFit.cover,):
+    Image.network(widget.eventItemVo.imageUrl!,fit: BoxFit.cover,);
+  }
+
+  // 剩余时间提示
   Widget _initRemainingDaysTips(){
-    int? remainingDays = eventItemVo.remainingDays;
+    int? remainingDays = widget.eventItemVo.remainingDays;
     if(remainingDays != null){
       return _RemainingDaysTips(remainingDay: remainingDays);
     }
     return const SizedBox();
+  }
+
+  // 加载提示
+  Widget _buildLoadingIndicator() {
+    return Column(
+      children: [
+        ClipRRect(
+          borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+          child: LinearProgressIndicator(
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
+        const SizedBox(height: 10,),
+        const Text("加载中")
+      ],
+    );
+  }
+
+  // 活动详情内容卡片
+  Widget _buildDetailCard(){
+    return Card(
+      elevation: 5,
+      shape: RoundedRectangleBorder(              // 形状
+          borderRadius: BorderRadius.circular(10)   // 圆角
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(widget.eventItemVo.title,style: const TextStyle(fontSize: 26,fontWeight: FontWeight.w600),),
+                    Text(widget.eventItemVo.subTitle,style: const TextStyle(fontSize: 17),),
+                  ],
+                ),
+                _initRemainingDaysTips(),
+              ],
+            ),
+            const SizedBox(
+              height: 20,
+              child: Divider(
+                height: 1.0,
+                color: Colors.black54,
+              ),
+            ),
+            Text(
+              TestEventDetaiData(),
+              style: const TextStyle(fontSize: 15),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -77,49 +157,19 @@ class EventDetailViewBody extends StatelessWidget {
           width: MediaQuery.of(context).size.width,
           height: 250,
           child: Hero(
-            tag: "event_${eventItemVo.id}_image",
+            tag: "event_${widget.eventItemVo.id}_image",
             child: _initImage(),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(14),
-          margin: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade200,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(eventItemVo.title,style: const TextStyle(fontSize: 26,fontWeight: FontWeight.w600),),
-                      Text(eventItemVo.subTitle,style: const TextStyle(fontSize: 17),),
-                    ],
-                  ),
-                  _initRemainingDaysTips(),
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-                child: Divider(
-                  height: 1.0,
-                  color: Colors.black54,
-                ),
-              ),
-              Text(
-                TestEventDetaiData(),
-                style: const TextStyle(fontSize: 15),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 75,)
+        AnimatedContainer(
+          margin: const EdgeInsets.fromLTRB(8, 10, 8, 80),
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.decelerate,
+          transform: Matrix4.translationValues(0, _isLoading ? _yOffset : 0, 0),
+          child: _isLoading ?
+          _buildLoadingIndicator() :   // 加载提示
+          _buildDetailCard()
+        )
       ],
     );
   }
