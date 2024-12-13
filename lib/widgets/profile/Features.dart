@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:word_range_client/pages/general/ApplicationInfo.dart';
 
-class Features  extends StatelessWidget {
+class Features extends StatefulWidget {
   const Features({super.key});
+
+  @override
+  State<Features> createState() => _FeaturesState();
+}
+
+class _FeaturesState extends State<Features> {
+
+  void toAppInfoPage(){
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => const ApplicationInfo()
+        )
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +26,7 @@ class Features  extends StatelessWidget {
         _FeaturesItem(icon: Icons.access_time_filled,title: "浏览历史",onPressed: (){},),
         _FeaturesItem(icon: Icons.chat,title: "我的话题",onPressed: (){},),
         _FeaturesItem(icon: Icons.star,title: "我的收藏",onPressed: (){},),
-        _FeaturesItem(icon: Icons.info,title: "关于APP",onPressed: (){},),
+        _FeaturesItem(icon: Icons.info,title: "关于APP",onPressed: toAppInfoPage,),
       ],
     );
   }

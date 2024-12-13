@@ -35,7 +35,7 @@ class UserRepository{
   static Future<Result> getUserByToken(String jwt) async {
     Map<String,String> headers = { "JWT" : jwt };
     try{
-      Result result = await _httpService.get("apiV1/user/ByJwt",headers: headers);
+      Result result = await _httpService.get("apiV1/user/info/byJwt",headers: headers);
       return result;
     }catch(e){
       throw Exception(e);
