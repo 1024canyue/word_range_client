@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:word_range_client/pages/general/LoginView.dart';
+import 'package:word_range_client/pages/general/UserAgreement.dart';
 import 'package:word_range_client/pojo/Result.dart';
 import 'package:word_range_client/widgets/general/Toastification.dart';
-import 'package:word_range_client/pages/general/UserAgreement.dart';
 
 import '../../viewModels/UserViewModel.dart';
 
@@ -156,7 +156,10 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
               ],
             ),
           ),
-          _RegisterButton(enable: consentAgreement,register: register,),
+          Hero(
+              tag: "ApplyButton",
+              child: _RegisterButton(enable: consentAgreement,register: register,)
+          ),
         ],
       ) ,
     );

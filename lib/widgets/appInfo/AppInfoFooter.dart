@@ -11,7 +11,7 @@ class AppInfoFooter extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text("Design By Canyue"),
-          Text("@Copylift 本项目基于Apache-2.0协议开源"),
+          Text("@Copyleft 本项目基于Apache-2.0协议开源"),
           SizedBox(height: 10,)
         ],
       ),

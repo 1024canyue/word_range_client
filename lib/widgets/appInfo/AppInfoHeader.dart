@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class AppInfoHeader extends StatelessWidget {
   const AppInfoHeader({super.key});
@@ -58,11 +59,25 @@ class _AppVersion extends StatefulWidget {
 }
 
 class _AppVersionState extends State<_AppVersion> {
+  String _version = "0.0.0"; // 默认版本号
+
+  @override
+  void initState() {
+    super.initState();
+    _getVersion();
+  }
+
+  void _getVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      _version = packageInfo.version;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Text("V1.0.0",style: TextStyle(fontSize: 15,fontWeight: FontWeight.normal));
+    return Text("V${_version}",style: const TextStyle(fontSize: 15,fontWeight: FontWeight.normal));;
   }
 }
-
 
 
