@@ -1,11 +1,9 @@
 import "package:flutter/material.dart";
-
-import 'PhonePractice.dart';
-
+import 'package:word_range_client/pages/general/Exercise.dart';
 // 组件
 import 'package:word_range_client/widgets/home/Greetings.dart';
-import 'package:word_range_client/widgets/home/WordOfDay.dart';
 import 'package:word_range_client/widgets/home/StartButton.dart';
+import 'package:word_range_client/widgets/home/WordOfDay.dart';
 
 
 /// 手机端主页
@@ -31,7 +29,7 @@ class _PhoneHomeState extends State<PhoneHome> {
   void toPracticePage(){
     Navigator.of(context).push(
         MaterialPageRoute(
-            builder: (context) => const PhonePractice()
+            builder: (context) => const Exercise()
         )
     );
   }
