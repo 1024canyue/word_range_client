@@ -1,16 +1,34 @@
-# word_range_client
+<div align="center">
+<img src="https://gitee.com/canyue2048/word_range_client/raw/001/windows/runner/resources/app_icon.ico" width="120" height="120" alt="logo" />
+<p>单词靶场 v0.0.1</p>
+</div> 
 
-单词靶场客户端
+# 项目描述
 
-## Getting Started
+单词靶场是一款用于单词学习APP
 
-This project is a starting point for a Flutter application.
+APP支持安卓手机、平板、Windows PC三端使用，根据艾宾浩斯记忆曲线规划复习方案, 通过用户反复输入，养成加深记忆，UI基于Material design简约、突出焦点。
 
-A few resources to get you started if this is your first Flutter project:
+本项目为客户端，项目基于Flutter框架开发
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+<div align="center">
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+[接口文档](https://apifox.com/apidoc/shared-4112cfb9-0f48-4d37-a7f8-257fab07d5df) |
+[配套服务端](https://gitee.com/canyue2048/word_range_service)
+
+</div>
+
+> 项目目前正在开发中
+
+# 项目功能预览
+
+- 主要功能页面展示
+
+<div align="center">
+<img src="https://gitee.com/canyue2048/word_range_client/raw/001/assets/doc/images/preview_phone.jpg" />
+</div>
+
+- 支持Pad手写笔输入
+
+- 多端适配
+
