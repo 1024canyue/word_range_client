@@ -8,7 +8,7 @@ part of 'EventItemVo.dart';
 
 EventItemVo _$EventItemVoFromJson(Map<String, dynamic> json) => EventItemVo(
       id: json['id'] as String,
-      imageUrl: json['imageUrl'] as String,
+      imageUrl: json['imageUrl'] as String?,
       remainingDays: (json['remainingDays'] as num?)?.toInt(),
       rountName: (json['rountName'] as num?)?.toInt(),
       subTitle: json['subTitle'] as String,

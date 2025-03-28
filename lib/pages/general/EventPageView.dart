@@ -48,7 +48,7 @@ class _EventPageViewBody extends StatelessWidget {
 
   List<Widget> _initItems(){
     List<Widget> tempList = [];
-    tempList.add(WeeklyTrend());
+    // tempList.add(WeeklyTrend());
     for(var i = 0; i < testEventItemVoData.length; i++){
       EventItemVo testEventItemVo = testEventItemVoData[i];
       tempList.add(

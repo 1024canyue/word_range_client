@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../pages/general/BookListView.dart';
+
 class BookButton extends StatefulWidget {
   const BookButton({super.key, required this.bookName,
     this.width = 170.0, this.height = 23.0});
@@ -13,13 +15,22 @@ class BookButton extends StatefulWidget {
 }
 
 class _BookButtonState extends State<BookButton> {
+
+  void toBookListPage(){
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => const BookListView()
+        )
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: widget.width,
       height: widget.height,
       child: ElevatedButton(
-        onPressed: (){},
+        onPressed: toBookListPage,
         style: ButtonStyle(
           padding: MaterialStateProperty.all(const EdgeInsets.fromLTRB(10, 0, 10, 0)),
             backgroundColor: MaterialStateProperty.all(Theme.of(context).colorScheme.primary),
