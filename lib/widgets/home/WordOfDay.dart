@@ -15,6 +15,13 @@ class WordOfDay extends StatelessWidget {
   final String translate;
   final double size;
 
+  String getDate(){
+    var year = DateTime.now().year;
+    var month = DateTime.now().month;
+    var day = DateTime.now().day;
+    return "$year-$month-$day";
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -30,6 +37,10 @@ class WordOfDay extends StatelessWidget {
           Text(
             translate,
             style: TextStyle(fontSize: size - 20 , fontWeight: FontWeight.w300),
+          ),
+          Text(
+            getDate(),
+            style: TextStyle(fontSize: size - 35, fontWeight: FontWeight.w500),
           ),
         ],
       ),

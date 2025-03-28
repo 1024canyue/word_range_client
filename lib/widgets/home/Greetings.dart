@@ -10,7 +10,7 @@ class Greetings extends StatefulWidget {
         super.key,
         this.greeting = "美好的一天从这里开始",
         this.userNameSize = 37.0,
-        this.greetingSize = 19.0
+        this.greetingSize = 14.0
       });
 
   final String greeting;
@@ -69,7 +69,11 @@ class _GreetingsState extends State<Greetings> {
           ),
           Text(
             widget.greeting,
-            style: const TextStyle(fontWeight: FontWeight.w200, fontSize: 19),
+            style: const TextStyle(
+                fontWeight: FontWeight.w300,
+                // fontStyle: FontStyle.italic,
+                fontSize: 19
+            ),
           ),
         ],
       ),

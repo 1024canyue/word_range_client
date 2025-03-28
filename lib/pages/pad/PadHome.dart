@@ -4,6 +4,8 @@ import 'package:word_range_client/widgets//home/Greetings.dart';
 import 'package:word_range_client/widgets/home/StartButton.dart';
 import 'package:word_range_client/widgets/home/WordOfDay.dart';
 
+import '../../widgets/home/BookButton.dart';
+import '../../widgets/home/WeekImg.dart';
 import '../general/Exercise.dart';
 
 
@@ -34,11 +36,46 @@ class _PadHomeState extends State<PadHome> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Greetings(),
-            WordOfDay(word: "emancipation",translate: "解放、释放",size: 70,),
-            SizedBox()
+            Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Greetings(),
+                        BookButton(bookName: "默认词书123"),
+                      ],
+                    ),
+                    WeekImg()
+                  ],
+                ),
+                _PartingLine()
+              ],
+            ),
+            SizedBox(),
+            WordOfDay(word: "emancipation",translate: "解放、释放",size: 60,),
+            SizedBox(height: 90,),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+class _PartingLine extends StatelessWidget {
+  const _PartingLine({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 20,
+      child: Divider(
+        height: 1.0,
+        color: Colors.black38,
       ),
     );
   }

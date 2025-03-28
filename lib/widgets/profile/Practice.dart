@@ -40,7 +40,7 @@ class _PracticeItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: (MediaQuery.of(context).size.width / 2) - (MediaQuery.of(context).size.width / 12),
+      width: (MediaQuery.of(context).size.width / 2) - (MediaQuery.of(context).size.width / 13),
       height: 200,
       child: ElevatedButton(
         style: ButtonStyle(
