@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_range_client/pojo/Result.dart';
 
 class HttpService {
@@ -21,7 +22,12 @@ class HttpService {
   Future<Result> post(String path, Map<String, dynamic> body, {Map<String, String>? headers}) async {
     var url = Uri.parse('$_baseUrl/$path');
     var jsonBody = jsonEncode(body);
+    final prefs = await SharedPreferences.getInstance();
     final defaultHeaders = headers ?? {'Content-Type': 'application/json'};
+    var token = prefs.getString("token");
+    if(token != null){
+      defaultHeaders.addAll({"JWT":token});
+    }
 
     print("URL:$url;body:$jsonBody;header:$defaultHeaders");
 
@@ -37,12 +43,19 @@ class HttpService {
 
   Future<Result> get(String path, {Map<String, dynamic>? queryParameters, Map<String, String>? headers}) async {
     Uri url;
+    final prefs = await SharedPreferences.getInstance();
+
     if(queryParameters == null){
       url = Uri.parse('$_baseUrl/$path');
     }else{
       url = Uri.parse('$_baseUrl/$path').replace(queryParameters: queryParameters);
     }
     final defaultHeaders = headers ?? {};
+
+    var token = prefs.getString("token");
+    if(token != null){
+      defaultHeaders.addAll({"JWT":token});
+    }
 
     print("URL:$url;header:$defaultHeaders");
 

@@ -12,7 +12,7 @@ class Result {
 
   ///数据
   @JsonKey(name: "data")
-  Map<String, dynamic>? data;
+  dynamic data;
 
   ///错误信息
   @JsonKey(name: "msg")

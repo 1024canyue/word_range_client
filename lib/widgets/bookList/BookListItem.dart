@@ -1,42 +1,27 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:word_range_client/pojo/vo/WordBookVo.dart';
 
 
 class BookListItem extends StatelessWidget {
-  const BookListItem({super.key, required this.title, this.subTitle});
+  const BookListItem({super.key, required this.wordBookVo});
 
-  final String title;
-  final String? subTitle;
+  final WordBookVo wordBookVo;
 
 
   @override
   Widget build(BuildContext context) {
     List<Widget> menu = [
-      SizedBox(
-        height: 21, width: 80,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            padding: EdgeInsets.zero, // 移除内边距
-          ),
-          onPressed: (){},
-          child: const Text("显示详情"),
-        ),
-      ),
+      _InfoButton(id: wordBookVo.id!,),
       const SizedBox(width: 8,),
-      SizedBox(
-        height: 21, width: 80,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            padding: EdgeInsets.zero, // 移除内边距
-          ),
-          onPressed: (){},
-          child: const Text("切换"),
-        ),
-      ),
+      _ChangeButton(wordBookVo: wordBookVo,),
     ];
 
     return _ItemBody(
-      title: title,
-      subTitle: subTitle,
+      title: wordBookVo.name!,
+      subTitle: wordBookVo.description,
       textColor: Theme.of(context).colorScheme.primary,
       bgColor: Theme.of(context).colorScheme.secondary,
       menu: menu,
@@ -49,6 +34,13 @@ class BookListItem extends StatelessWidget {
 class SelectedBookCardItem extends StatelessWidget {
   const SelectedBookCardItem({super.key});
 
+  double getResponsiveFontSize(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width > 1300) return 18;
+    if (width > 800) return 17;
+    return 16;
+  }
+
   @override
   Widget build(BuildContext context) {
     List<Widget> menu = [
@@ -56,10 +48,11 @@ class SelectedBookCardItem extends StatelessWidget {
         "您已选择",
         style: TextStyle(
             color: Theme.of(context).colorScheme.onSecondary,
-          fontSize: 13
+          fontSize: getResponsiveFontSize(context)
         ),
       )
     ];
+
     return Hero(
       tag: "SelectedBook",
         child: _ItemBody(
@@ -82,7 +75,6 @@ class _ItemBody extends StatelessWidget {
   final Color bgColor;
   final List<Widget> menu;
 
-
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -94,7 +86,7 @@ class _ItemBody extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(17, 12, 17, 12),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _BookName(
@@ -105,7 +97,12 @@ class _ItemBody extends StatelessWidget {
                 textColor: textColor,
                 subTitle: subTitle,
               ),
-              SizedBox.fromSize(size: const Size(0, 15),),
+              const SizedBox(),   // 这只是几个占位用的
+              const SizedBox(),
+              const SizedBox(),
+              const SizedBox(),
+              const SizedBox(),
+              const SizedBox(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: menu,
@@ -118,11 +115,17 @@ class _ItemBody extends StatelessWidget {
 }
 
 
-
 class _BookName extends StatelessWidget {
   const _BookName({super.key, required this.textColor, required this.title});
   final Color textColor;
   final String title;
+
+  double getResponsiveFontSize(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width > 1300) return 20;
+    if (width > 800) return 19;
+    return 17;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +133,7 @@ class _BookName extends StatelessWidget {
       title,
       style: TextStyle(
           color: textColor,
-          fontSize: MediaQuery.of(context).size.width / 22,
+          fontSize: getResponsiveFontSize(context),
           fontWeight: FontWeight.w500
       ),
     );
@@ -142,16 +145,85 @@ class _BookSubTitle extends StatelessWidget {
   final Color textColor;
   final String? subTitle;
 
+  double getResponsiveFontSize(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width > 1300) return 18;
+    if (width > 800) return 16;
+    return 14;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Text(
       subTitle != null ? subTitle! : "本书暂无子标题",
       style: TextStyle(
           color: textColor,
-          fontSize: MediaQuery.of(context).size.width / 35,
-          fontWeight: FontWeight.w500
+          fontSize: getResponsiveFontSize(context),
+          fontWeight: FontWeight.w300
       ),
     );
+  }
+}
+
+class _InfoButton extends StatefulWidget {
+  const _InfoButton({super.key, required this.id});
+  final String id;
+
+  @override
+  State<_InfoButton> createState() => _InfoButtonState();
+}
+
+class _InfoButtonState extends State<_InfoButton> {
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 21, width: 60,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          padding: EdgeInsets.zero, // 移除内边距
+        ),
+        onPressed: (){},
+        child: const Text("详情"),
+      ),
+    );
+  }
+}
+
+class _ChangeButton extends StatefulWidget {
+  const _ChangeButton({super.key, required this.wordBookVo});
+  final WordBookVo wordBookVo;
+
+  @override
+  State<_ChangeButton> createState() => _ChangeButtonState();
+}
+
+class _ChangeButtonState extends State<_ChangeButton> {
+
+  Future<void> _changeBook() async {
+    final prefs = await SharedPreferences.getInstance();
+    String jsonString = jsonEncode(widget.wordBookVo.toJson());
+    prefs.setString("selectBook", jsonString);
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 21, width: 60,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+            padding: EdgeInsets.zero, // 移除内边距
+            backgroundColor: Theme.of(context).colorScheme.primary
+        ),
+        onPressed: (){
+          _changeBook();
+        },
+        child: Text(
+          "切换",
+          style: TextStyle(color: Theme.of(context).colorScheme.onSecondary ),
+        ),
+      ),
+    );;
   }
 }
 

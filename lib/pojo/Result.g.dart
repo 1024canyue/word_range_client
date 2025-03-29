@@ -8,7 +8,7 @@ part of 'Result.dart';
 
 Result _$ResultFromJson(Map<String, dynamic> json) => Result(
       code: (json['code'] as num?)?.toInt(),
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'],
       msg: json['msg'] as String?,
     );
 

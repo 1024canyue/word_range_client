@@ -31,8 +31,8 @@ class _PadHomeState extends State<PadHome> {
     return Scaffold(
       floatingActionButton: StartButton(onPressed: toPracticePage,),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      body: const Padding(
-        padding: EdgeInsets.all(35),
+      body: Padding(
+        padding: const EdgeInsets.all(35),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -45,19 +45,19 @@ class _PadHomeState extends State<PadHome> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Greetings(),
-                        BookButton(bookName: "默认词书123"),
+                        const Greetings(),
+                        BookButton(),
                       ],
                     ),
-                    WeekImg()
+                    const WeekImg()
                   ],
                 ),
-                _PartingLine()
+                const _PartingLine()
               ],
             ),
-            SizedBox(),
-            WordOfDay(word: "emancipation",translate: "解放、释放",size: 60,),
-            SizedBox(height: 90,),
+            const SizedBox(),
+            const WordOfDay(word: "emancipation",translate: "解放、释放",size: 60,),
+            const SizedBox(height: 90,),
           ],
         ),
       ),

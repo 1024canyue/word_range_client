@@ -1,15 +1,21 @@
+
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:word_range_client/pojo/vo/WordBookVo.dart';
 
 import '../../pages/general/BookListView.dart';
 
 class BookButton extends StatefulWidget {
-  const BookButton({super.key, required this.bookName,
+  BookButton({super.key,
     this.width = 170.0, this.height = 28.0
   });
 
-  final String bookName;
   final double width;
   final double height;
+
+  String _name = "请选择词书";
 
   @override
   State<BookButton> createState() => _BookButtonState();
@@ -17,12 +23,46 @@ class BookButton extends StatefulWidget {
 
 class _BookButtonState extends State<BookButton> {
 
-  void toBookListPage(){
+  void toBookListPage() {
     Navigator.of(context).push(
-        MaterialPageRoute(
-            builder: (context) => const BookListView()
-        )
+      MaterialPageRoute(
+        builder: (context) => const BookListView(),
+      ),
     );
+  }
+
+  Future<void> _getSelectedBookName() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final jsonString = prefs.getString("selectBook");
+      if (jsonString == null) return;
+
+      final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
+      final selectedBookInfo = WordBookVo.fromJson(jsonMap);
+
+      if (mounted) {
+        setState(() {
+          widget._name = selectedBookInfo.name!;
+        });
+      }
+    } catch (e) {
+      debugPrint('加载书籍信息失败: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('无法加载已选书籍')),
+      );
+    }
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _getSelectedBookName());
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -31,30 +71,28 @@ class _BookButtonState extends State<BookButton> {
       width: widget.width,
       height: widget.height,
       child: Hero(
-          tag: "SelectedBook",
-          child: ElevatedButton(
-            onPressed: toBookListPage,
-            style: ButtonStyle(
-                padding: WidgetStateProperty.all(const EdgeInsets.fromLTRB(10, 0, 10, 0)),
-                backgroundColor: WidgetStateProperty.all(Theme.of(context).colorScheme.primary),
-                shape: MaterialStateProperty.all(
-                    RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)
-                    )
-                )
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _BookName(bookName: widget.bookName,),
-                Icon(
-                  Icons.chevron_right,
-                  color: Theme.of(context).colorScheme.background,
-                )
-              ],
+        tag: "SelectedBook",
+        child: ElevatedButton(
+          onPressed: toBookListPage,
+          style: ButtonStyle(
+            padding: MaterialStateProperty.all(const EdgeInsets.fromLTRB(10, 0, 10, 0)),
+            backgroundColor: MaterialStateProperty.all(Theme.of(context).colorScheme.primary),
+            shape: MaterialStateProperty.all(
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
           ),
-      )
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _BookName(bookName: widget._name),
+              Icon(
+                Icons.chevron_right,
+                color: Theme.of(context).colorScheme.background,
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
