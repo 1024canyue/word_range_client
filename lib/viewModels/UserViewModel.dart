@@ -43,6 +43,7 @@ class UserViewModel {
       String token = result.data!["token"];
       final prefs = await SharedPreferences.getInstance();
       prefs.setString("token", token);
+      prefs.setString("phone", phone);
       prefs.setString("password", password);
 
       // 在本地保存缓存中的用户信息
