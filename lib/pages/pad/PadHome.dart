@@ -26,6 +26,10 @@ class _PadHomeState extends State<PadHome> {
     );
   }
 
+  void _onBookChanged() {
+    setState(() {});  // 回调setState()强制重载元素
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,7 +50,7 @@ class _PadHomeState extends State<PadHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Greetings(),
-                        BookButton(),
+                        BookButton(onBookChanged: _onBookChanged,),
                       ],
                     ),
                     const WeekImg()

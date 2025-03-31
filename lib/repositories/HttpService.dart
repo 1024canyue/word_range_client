@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_range_client/pojo/Result.dart';
-import 'package:word_range_client/repositories/UserRepository.dart';
+import 'package:word_range_client/viewModels/UserViewModel.dart';
 
 class HttpService {
   final String _baseUrl;
@@ -58,9 +58,8 @@ class HttpService {
 
         try {
           print("尝试自动重新登录...");
-          await UserRepository.login(phone, password);
-          // 登录成功后清除旧 token，准备下次循环使用新 token
-          prefs.remove("token");
+          UserViewModel userViewModel = UserViewModel();
+          await userViewModel.login(phone, password);
           attempt++;
           continue;
         } catch (e) {
@@ -121,9 +120,8 @@ class HttpService {
 
         try {
           print("尝试自动重新登录...");
-          await UserRepository.login(phone, password);
-          // 登录成功后清除旧 token，准备下次循环使用新 token
-          prefs.remove("token");
+          UserViewModel userViewModel = UserViewModel();
+          await userViewModel.login(phone, password);
           attempt++;
           continue;
         } catch (e) {

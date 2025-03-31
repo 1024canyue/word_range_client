@@ -36,6 +36,10 @@ class _PhoneHomeState extends State<PhoneHome> {
     );
   }
 
+  void _onBookChanged() {
+    setState(() {});  // 回调setState()强制重载元素
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +61,7 @@ class _PhoneHomeState extends State<PhoneHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Greetings(),
-                        BookButton(),
+                        BookButton(onBookChanged: _onBookChanged,),
                       ],
                     ),
                     const WeekImg()
