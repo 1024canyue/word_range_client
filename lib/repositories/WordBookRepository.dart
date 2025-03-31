@@ -15,5 +15,14 @@ class WordBookRepository{
     }
   }
 
+  static Future<Result> getBookInfo(String id) async {
+    try{
+      Result result = await _httpService.get("apiV1/wordBook/$id");
+      return result;
+    }catch(e){
+      throw Exception("获取词书详情失败：$e");
+    }
+  }
+
 
 }

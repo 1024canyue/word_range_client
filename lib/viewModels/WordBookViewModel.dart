@@ -10,4 +10,9 @@ class WordBookViewModel{
     return result;
   }
 
+  Future<Result> getBookInfo(String id) async {
+    Result result = await WordBookRepository.getBookInfo(id);
+    return result;
+  }
+
 }

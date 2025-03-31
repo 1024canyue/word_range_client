@@ -9,11 +9,12 @@ import '../../pages/general/BookListView.dart';
 
 class BookButton extends StatefulWidget {
   BookButton({super.key,
-    this.width = 170.0, this.height = 28.0
+    this.width = 170.0, this.height = 28.0, required this.onBookChanged
   });
 
   final double width;
   final double height;
+  final VoidCallback onBookChanged;
 
   String _name = "请选择词书";
 
@@ -29,6 +30,7 @@ class _BookButtonState extends State<BookButton> {
         builder: (context) => const BookListView(),
       ),
     );
+    widget.onBookChanged();
   }
 
   Future<void> _getSelectedBookName() async {
@@ -52,7 +54,6 @@ class _BookButtonState extends State<BookButton> {
       );
     }
   }
-
 
   @override
   void initState() {
