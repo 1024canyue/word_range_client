@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:word_range_client/pojo/vo/WordBookVo.dart';
+import 'package:word_range_client/widgets/general/PartingLine.dart';
 
 import '../../viewModels/WordBookViewModel.dart';
 import '../../widgets/BookInfo/BookInfoCard.dart';
@@ -74,7 +75,7 @@ class _BookInfoBodyState extends State<_BookInfoBody> {
       child: Column(
         children: [
           BookInfoCard(bookVo: wordBookVo!),
-          const SizedBox(height: 20,),
+          const PartingLine(),
           Expanded(
               child: Wordlist(
                 bookId: widget.id,
