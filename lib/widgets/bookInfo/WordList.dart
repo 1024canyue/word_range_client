@@ -142,7 +142,7 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
         // 为每个列表项创建动画控制器
         final controller = AnimationController(
           vsync: this,
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 120),
         );
         _animationControllers.add(controller);
 

@@ -56,34 +56,40 @@ class _BookInfoBodyState extends State<_BookInfoBody> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // 转圈
-              CircularProgressIndicator(),
-              SizedBox(height: 10,),
-              Text("Loading ...."),
-            ],
-          ),
-        ),
+      return Hero(
+          tag: "Book_${widget.id}",
+          child: const Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // 转圈
+                  CircularProgressIndicator(),
+                  SizedBox(height: 10,),
+                  Text("Loading ...."),
+                ],
+              ),
+            ),
+          )
       );
      }
-    return Container(
-      padding: const EdgeInsets.all(15),
-      child: Column(
-        children: [
-          BookInfoCard(bookVo: wordBookVo!),
-          const PartingLine(),
-          Expanded(
-              child: Wordlist(
-                bookId: widget.id,
-                wordCount: wordBookVo!.wordCount!,
+    return Hero(
+        tag: "Book_${widget.id}",
+        child: Container(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: [
+              BookInfoCard(bookVo: wordBookVo!),
+              const PartingLine(),
+              Expanded(
+                  child: Wordlist(
+                    bookId: widget.id,
+                    wordCount: wordBookVo!.wordCount!,
+                  )
               )
-          )
-        ],
-      ),
+            ],
+          ),
+        )
     );
   }
 }
