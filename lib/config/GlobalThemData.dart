@@ -11,7 +11,12 @@ class GlobalThemData {
     return ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        focusColor: focusColor
+        focusColor: focusColor,
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: colorScheme.surface,
+          selectionColor: colorScheme.onSurface.withValues(alpha:0.3),
+          selectionHandleColor: colorScheme.surface.withValues(alpha:0.75),
+        ),
     );
   }
 
@@ -25,8 +30,8 @@ class GlobalThemData {
     onError: Color(0xfff6416c),
     background: Colors.white,
     onBackground: Colors.white,
-    surface: Color(0xFFFAFBFB),
-    onSurface: Color(0xFF241E30),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xff131313),
     brightness: Brightness.light,
   );
 
