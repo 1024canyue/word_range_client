@@ -15,7 +15,7 @@ class UserRepository{
     var loginDtoJson = LoginDto(phone: phone, password: password).toJson();
     try{
       // 这里await等待异步完成
-      Result result = await _httpService.post('apiV1/user/login', loginDtoJson);
+      Result result = await _httpService.post('apiV1/user/login', loginDtoJson, headers: {});
       return result;
     }catch(e){
       throw Exception('登录失败: $e');
