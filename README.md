@@ -1,6 +1,6 @@
 <div align="center">
 <img src="https://gitee.com/canyue2048/word_range_client/raw/001/windows/runner/resources/app_icon.ico" width="120" height="120" alt="logo" />
-<p>单词靶场 v0.0.1</p>
+<p>单词靶场 v0.1.1</p>
 </div> 
 
 # 项目描述
@@ -25,10 +25,13 @@ APP支持安卓手机、平板、Windows PC三端使用，根据艾宾浩斯记�
 - 主要功能页面展示
 
 <div align="center">
-<img src="https://gitee.com/canyue2048/word_range_client/raw/001/assets/doc/images/preview_phone.jpg" />
+<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/preview_phone.jpg" />
 </div>
 
 - 支持Pad手写笔输入
 
 - 多端适配
+<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/三端协同.png" />
 
+- 词书选择
+<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/词书管理.png" />

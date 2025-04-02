@@ -39,6 +39,8 @@ class _LogoutButtonState extends State<_LogoutButton> {
     prefs.remove("currentUser");
     prefs.remove("token");
     prefs.remove("password");
+    prefs.remove("phone");
+    prefs.remove("selectBook");
     _toWelcomePage();
   }
 

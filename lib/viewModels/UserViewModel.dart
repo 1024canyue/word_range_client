@@ -37,12 +37,14 @@ class UserViewModel {
   }
 
   Future<Result> login(String phone, String password) async{
+    final prefs = await SharedPreferences.getInstance();
+    prefs.remove("token");
     Result result = await UserRepository.login(phone, password);
     if(result.code == 1){  // 登录成功
       // 保存登录凭据
       String token = result.data!["token"];
-      final prefs = await SharedPreferences.getInstance();
       prefs.setString("token", token);
+      prefs.setString("phone", phone);
       prefs.setString("password", password);
 
       // 在本地保存缓存中的用户信息

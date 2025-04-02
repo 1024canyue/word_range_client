@@ -19,8 +19,8 @@ class GlobalThemData {
   static const ColorScheme lightColorScheme = ColorScheme(
     primary: Color(0xff469bcf),
     onPrimary: Color(0xff278abf),
-    secondary: Color(0xff00b86b),
-    onSecondary: Color(0xff00b86b),
+    secondary: Color(0xffdff3ff),
+    onSecondary: Color(0xffffffff),
     error: Color(0xffd86f8b),
     onError: Color(0xfff6416c),
     background: Colors.white,
@@ -34,8 +34,8 @@ class GlobalThemData {
   static const ColorScheme darkColorScheme = ColorScheme(
     primary: Color(0xFFFF8383),
     secondary: Color(0xFF4D1F7C),
-    background: Color(0xFF241E30),
     surface: Color(0xFF1F1929),
+    background: Color(0xFF241E30),
     onBackground: Color(0x0DFFFFFF),
     error: Colors.redAccent,
     onError: Colors.white,

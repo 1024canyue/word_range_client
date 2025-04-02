@@ -26,7 +26,7 @@ class _LoginButtonState extends State<LoginButton> {
       child: ElevatedButton(
         onPressed: toLoginPage,
         style: ButtonStyle(
-            shape: MaterialStateProperty.all(
+            shape: WidgetStateProperty.all(
                 RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18)
                 )
