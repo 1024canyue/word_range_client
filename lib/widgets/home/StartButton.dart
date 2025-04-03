@@ -69,7 +69,7 @@ class _StartButtonState extends State<StartButton> with RouteAware {
       child: FloatingActionButton(
         onPressed: _disabled ? null : widget.onPressed,
         backgroundColor: _disabled
-            ? theme.colorScheme.primary.withOpacity(0.5) // 修复透明度设置
+            ? theme.colorScheme.primary.withValues(alpha: 0.5) // 修复透明度设置
             : theme.colorScheme.primary,
         foregroundColor: theme.colorScheme.onSecondary,
         child: Text(

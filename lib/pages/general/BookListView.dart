@@ -67,7 +67,15 @@ class _BookListBodyState extends State<_BookListBody> {
     if (_isLoading) {
       return const Scaffold( // 确保有完整的布局结构
         body: Center(
-          child: Text("Loading ...."),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // 转圈
+              CircularProgressIndicator(),
+              SizedBox(height: 10,),
+              Text("Loading ...."),
+            ],
+          ),
         ),
       );
     }
