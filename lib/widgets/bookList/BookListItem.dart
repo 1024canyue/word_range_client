@@ -256,6 +256,10 @@ class _ChangeButtonState extends State<_ChangeButton> {
     final prefs = await SharedPreferences.getInstance();
     String jsonString = jsonEncode(widget.wordBookVo.toJson());
     prefs.setString("selectBook", jsonString);
+    prefs.remove("last_learning_completion_time");
+    prefs.remove("last_review_completion_time");
+    prefs.remove("cached_word_list");
+    prefs.remove("cached_review_word_list");
     Navigator.of(context).pop();
   }
 

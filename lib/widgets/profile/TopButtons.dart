@@ -36,11 +36,7 @@ class _LogoutButtonState extends State<_LogoutButton> {
 
   Future<void> _logout() async {
     final prefs = await SharedPreferences.getInstance();
-    prefs.remove("currentUser");
-    prefs.remove("token");
-    prefs.remove("password");
-    prefs.remove("phone");
-    prefs.remove("selectBook");
+    prefs.clear();  // 注销时清空本地数据！
     _toWelcomePage();
   }
 
