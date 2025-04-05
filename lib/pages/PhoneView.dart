@@ -11,7 +11,9 @@ import "phone/PhoneHome.dart";
 import "phone/PhoneProfile.dart";
 
 class PhoneView extends StatefulWidget {
-  const PhoneView({super.key});
+  final bool isDarkMode;
+
+  const PhoneView({super.key, required this.isDarkMode});
 
   @override
   State<PhoneView> createState() => _PhoneViewState();
@@ -28,7 +30,7 @@ class _PhoneViewState extends State<PhoneView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: GlobalThemData.lightThemeData,
+      theme: widget.isDarkMode ? GlobalThemData.darkThemeData : GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _Tabs()
     );

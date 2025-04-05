@@ -83,12 +83,12 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
     if(Platform.isAndroid){
       final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
       if(isMobileLayout){
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PhoneView()));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PhoneView(isDarkMode: false)));
       }else{
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PadView()));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PadView(isDarkMode: false)));
       }
     }else{   // 目前只支持安卓、Windows
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const WindowsView()));
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const WindowsView(isDarkMode: false)));
     }
   }
 

@@ -11,7 +11,9 @@ import "windows/WindowsHome.dart";
 import "windows/WindowsProfile.dart";
 
 class WindowsView extends StatefulWidget {
-  const WindowsView({super.key});
+  final bool isDarkMode;
+
+  const WindowsView({super.key, required this.isDarkMode});
 
   @override
   State<WindowsView> createState() => _WindowsViewState();
@@ -28,7 +30,7 @@ class _WindowsViewState extends State<WindowsView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: GlobalThemData.lightThemeData,
+      theme: widget.isDarkMode ? GlobalThemData.darkThemeData : GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _Tabs(),
     );

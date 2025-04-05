@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -11,10 +12,13 @@ import "pages/PadView.dart";
 import "pages/PhoneView.dart";
 import "pages/WindowsView.dart";
 
-void main() async  {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // 确保 Flutter 绑定已初始化
+  final prefs = await SharedPreferences.getInstance();
+  final isDarkMode = prefs.getBool('isDarkMode') ?? false;
+
   // Windows窗口限制
   if(Platform.isWindows){
-    WidgetsFlutterBinding.ensureInitialized();
     await windowManager.ensureInitialized();
     WindowOptions windowOptions = const WindowOptions(
       size: Size(1100, 750),
@@ -32,28 +36,29 @@ void main() async  {
   runApp(
     BlocProvider(
       create: (context) => UserBloc(),
-      child: const ToastificationWrapper(
-        child: MyApp(),
+      child: ToastificationWrapper(
+        child: MyApp(isDarkMode: isDarkMode),
       ),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isDarkMode;
+
+  const MyApp({Key? key, required this.isDarkMode}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     if(Platform.isAndroid){
       final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
       if(isMobileLayout){
-        return const PhoneView();
+        return PhoneView(isDarkMode: isDarkMode);
       }else{
-        return const PadView();
+        return PadView(isDarkMode: isDarkMode);
       }
     }else{   // 目前只支持安卓、Windows
-      return const WindowsView();
+      return WindowsView(isDarkMode: isDarkMode);
     }
   }
 }
-
