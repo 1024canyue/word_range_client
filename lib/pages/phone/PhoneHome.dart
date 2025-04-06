@@ -79,7 +79,7 @@ class _PhoneHomeState extends State<PhoneHome> {
               ],
             ),
             const SizedBox(),
-            const WordOfDay(word: "emancipation",translate: "解放、释放",),
+            const WordOfDay(),
             const SizedBox(height: 90,),
           ],
         ),

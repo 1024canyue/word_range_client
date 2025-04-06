@@ -67,7 +67,7 @@ class _PadHomeState extends State<PadHome> {
               ],
             ),
             const SizedBox(),
-            const WordOfDay(word: "emancipation",translate: "解放、释放",size: 60,),
+            const WordOfDay(size: 60,),
             const SizedBox(height: 90,),
           ],
         ),

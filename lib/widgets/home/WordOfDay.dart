@@ -1,19 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:word_range_client/pojo/Result.dart';
+import 'package:word_range_client/pojo/vo/WordMappingVo.dart';
+import 'package:word_range_client/viewModels/WordBookViewModel.dart';
 
-/// 主页的每日一词，到时候要调接口
+/// 主页的每日一词
 
-class WordOfDay extends StatelessWidget {
-  const WordOfDay(
-      {
-        super.key,
-        this.word = "Error",
-        this.translate = "错误、差错、失误",
-        this.size = 45
-      });
+class WordOfDay extends StatefulWidget {
+  const WordOfDay({
+    super.key,
+    this.size = 45
+  });
 
-  final String word;
-  final String translate;
   final double size;
+
+
+  @override
+  State<WordOfDay> createState() => _WordOfDayState();
+}
+
+class _WordOfDayState extends State<WordOfDay> {
+  String word = "Loading";
+  String translate = "加载中";
+
+  @override
+  void initState() {
+    super.initState();
+    getWordOfDay();
+  }
+
+  void getWordOfDay() async {
+    // TODO: 获取每日一词
+    WordBookViewModel wordBookViewModel = WordBookViewModel();
+    Result result = await wordBookViewModel.getRandomWordByDay();
+    if(result.code == 1){
+      WordMappingVo wordMappingVo = WordMappingVo.fromJson(result.data!);
+      setState(() {
+        word = wordMappingVo.word!;
+        translate = wordMappingVo.tran!;
+      });
+    }
+  }
 
   String getDate(){
     var year = DateTime.now().year;
@@ -32,18 +58,19 @@ class WordOfDay extends StatelessWidget {
         children: [
           Text(
             word,
-            style: TextStyle(fontSize: size, fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: widget.size, fontWeight: FontWeight.w500),
           ),
           Text(
             translate,
-            style: TextStyle(fontSize: size - 20 , fontWeight: FontWeight.w300),
+            style: TextStyle(fontSize: widget.size - 20 , fontWeight: FontWeight.w300),
           ),
           Text(
             getDate(),
-            style: TextStyle(fontSize: size - 35, fontWeight: FontWeight.w500),
+            style: TextStyle(fontSize: widget.size - 35, fontWeight: FontWeight.w500),
           ),
         ],
       ),
     );
   }
 }
+
