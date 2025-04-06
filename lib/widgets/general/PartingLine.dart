@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 class PartingLine extends StatelessWidget {
-  const PartingLine({super.key, this.color = Colors.black38});
+  const PartingLine({
+    super.key,
+    this.color = Colors.black38
+  });
 
   final Color color;
 

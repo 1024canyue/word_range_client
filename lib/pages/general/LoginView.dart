@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_range_client/pages/PadView.dart';
 import 'package:word_range_client/pages/PhoneView.dart';
 import 'package:word_range_client/pages/WindowsView.dart';
@@ -79,16 +80,19 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
     }
   }
 
-  void toHomePage(){
+  Future<void> toHomePage() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDarkMode = prefs.getBool('isDarkMode') ?? false;
+
     if(Platform.isAndroid){
       final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
       if(isMobileLayout){
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PhoneView(isDarkMode: false)));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PhoneView(isDarkMode: isDarkMode)));
       }else{
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PadView(isDarkMode: false)));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PadView(isDarkMode: isDarkMode)));
       }
     }else{   // 目前只支持安卓、Windows
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const WindowsView(isDarkMode: false)));
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WindowsView(isDarkMode: isDarkMode)));
     }
   }
 
@@ -117,9 +121,11 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
             const SizedBox(height: 40,),
             TextField(
               controller: _phoneController,
+              keyboardType: TextInputType.number,
               decoration: const InputDecoration(
                 labelText: "账户",
                 hintText: "请输入您注册时的手机号",
+                hintStyle: TextStyle(color: Colors.grey),
                 prefixIcon: Icon(Icons.people),
                 enabledBorder: UnderlineInputBorder(),
               ),
@@ -128,9 +134,11 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
             TextField(
               obscureText: true,
               controller: _passwordController,
+              keyboardType: TextInputType.visiblePassword,
               decoration: const InputDecoration(
                   labelText: "密码",
                   hintText: "请输入密码",
+                  hintStyle: TextStyle(color: Colors.grey),
                   prefixIcon: Icon(Icons.key),
                   enabledBorder: UnderlineInputBorder(),
               ),

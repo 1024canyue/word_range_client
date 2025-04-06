@@ -87,9 +87,9 @@ class _BookButtonState extends State<BookButton> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _BookName(bookName: _name),
-              Icon(
+              const Icon(
                 Icons.chevron_right,
-                color: Theme.of(context).colorScheme.background,
+                color: Colors.white,
               )
             ],
           ),
@@ -109,17 +109,17 @@ class _BookName extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Icon(
+        const Icon(
           Icons.book,
           size: 17,
-          color: Theme.of(context).colorScheme.background,
+          color: Colors.white,
         ),
         SizedBox.fromSize(size: const Size.fromWidth(5.0)),
         Text(
           bookName,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 11,
-            color: Theme.of(context).colorScheme.background,
+            color: Colors.white,
           ),
         )
       ],

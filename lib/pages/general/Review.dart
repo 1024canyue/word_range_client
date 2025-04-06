@@ -2,6 +2,7 @@ import "package:flutter/material.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
 import "../../viewModels/WordBookViewModel.dart";
+import "../../widgets/general/PartingLine.dart";
 
 class Review extends StatefulWidget {
   const Review({super.key});
@@ -222,7 +223,7 @@ class _ReviewState extends State<Review> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           if (_currentList.isEmpty)
             const Text(
@@ -230,31 +231,39 @@ class _ReviewState extends State<Review> {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             )
           else ...[
+            const SizedBox(),
             _ProgressIndicator(
               learnedCount: _totalInputCount,
               totalCount: _words.length * 2, // 总次数 = 单词数 * 2
             ),
-            const SizedBox(height: 20,),
-            _Word(
-              targetWord: _showHiddenWord ? _targetWord : _targetWord.replaceAllMapped(RegExp(r'[^ ]'), (match) => '*'),
-              wordColors: _wordColors,
+            Column(
+              children: [
+                _Word(targetWord: _targetWord, wordColors: _wordColors,),
+                _Translation(targetTranslation: _targetTranslation,),
+                const SizedBox(height: 5,),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.75,
+                  child: const PartingLine(),
+                ),
+                const SizedBox(height: 5,),
+                _Example(example: _example,),
+                _ExampleTranslation(exampleTranslation: _exampleTranslation,),
+                // 用户输入框
+                _Input(
+                  textEditingController: _textEditingController,
+                  updateTypedWord: _updateTypedWord,
+                  targetWord: _targetWord,
+                ),
+                const SizedBox(height: 20,),
+                if (_showNextButton) // 只有在输入有误时显示“下一个单词”按钮
+                  ElevatedButton(
+                    onPressed: _nextWord,
+                    child: const Text("下一个单词"),
+                  ),
+              ],
             ),
-            _Translation(targetTranslation: _targetTranslation,),
-            const SizedBox(height: 20,),
-            _Example(example: _example,),
-            _ExampleTranslation(exampleTranslation: _exampleTranslation,),
-            // 用户输入框
-            _Input(
-              textEditingController: _textEditingController,
-              updateTypedWord: _updateTypedWord,
-              targetWord: _targetWord,
-            ),
-            const SizedBox(height: 20,),
-            if (_showNextButton) // 只有在输入有误时显示“下一个单词”按钮
-              ElevatedButton(
-                onPressed: _nextWord,
-                child: const Text("下一个单词"),
-              ),
+            const SizedBox(),
+            const SizedBox(),
           ],
         ],
       ),
@@ -379,7 +388,7 @@ class _ProgressIndicator extends StatelessWidget {
         ),
         const SizedBox(height: 5),
         Text(
-          '${(progress * 100).toStringAsFixed(1)}%',
+          '复习进度：${(progress * 100).toStringAsFixed(2)}%',
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
       ],

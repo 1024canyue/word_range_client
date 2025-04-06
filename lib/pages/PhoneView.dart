@@ -116,11 +116,13 @@ class _TabsViewState extends State<_TabsView> with SingleTickerProviderStateMixi
         ),
       ),
       bottomNavigationBar: BottomNavigationBar(
+        unselectedItemColor: Theme.of(context).colorScheme.onPrimary,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         onTap: (index){
           _pageController.animateToPage(
               index,
               duration: const Duration(milliseconds: 200),
-              curve: Curves.decelerate
+              curve: Curves.bounceInOut
           );
           setState(() {
             _currentIndex = index;

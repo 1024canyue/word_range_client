@@ -124,16 +124,19 @@ class _LogoutButtonState extends State<_LogoutButton> {
     }
   }
 
-  void _toWelcomePage(){
+  Future<void> _toWelcomePage() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDarkMode = prefs.getBool('isDarkMode') ?? false;
+
     if(Platform.isAndroid){
       final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
       if(isMobileLayout){
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PhoneView(isDarkMode: false,)));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PhoneView(isDarkMode: isDarkMode)));
       }else{
-        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const PadView(isDarkMode: false)));
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PadView(isDarkMode: isDarkMode)));
       }
     }else{   // 目前只支持安卓、Windows
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const WindowsView(isDarkMode: false)));
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WindowsView(isDarkMode: isDarkMode)));
     }
   }
 

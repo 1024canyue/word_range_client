@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:shared_preferences/shared_preferences.dart";
+import "package:word_range_client/widgets/general/PartingLine.dart";
 
 import "../../viewModels/WordBookViewModel.dart";
 import "Review.dart";
@@ -65,7 +66,6 @@ class _ExerciseState extends State<Exercise> {
 
   Future<void> _fetchWordList() async {
     List<Map<String, dynamic>> wordList = await _wordBookViewModel.getRandomNewWordList();
-    print("单词数量：${wordList.length}");
     setState(() {
       _words = wordList.map((e) {
         return {...e, "correctCount": 0};
@@ -200,7 +200,7 @@ class _ExerciseState extends State<Exercise> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           if (_currentList.isEmpty)
             const Text(
@@ -208,22 +208,33 @@ class _ExerciseState extends State<Exercise> {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             )
           else ...[
+            const SizedBox(),
             _ProgressIndicator(
               learnedCount: _totalInputCount,
               totalCount: _words.length * 3, // 总次数 = 单词数 * 3
             ),
-            const SizedBox(height: 20,),
-            _Word(targetWord: _targetWord, wordColors: _wordColors,),
-            _Translation(targetTranslation: _targetTranslation,),
-            const SizedBox(height: 20,),
-            _Example(example: _example,),
-            _ExampleTranslation(exampleTranslation: _exampleTranslation,),
-            // 用户输入框
-            _Input(
-              textEditingController: _textEditingController,
-              updateTypedWord: _updateTypedWord,
-              targetWord: _targetWord,
+            Column(
+              children: [
+                _Word(targetWord: _targetWord, wordColors: _wordColors,),
+                _Translation(targetTranslation: _targetTranslation,),
+                const SizedBox(height: 5,),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.75,
+                  child: const PartingLine(),
+                ),
+                const SizedBox(height: 5,),
+                _Example(example: _example,),
+                _ExampleTranslation(exampleTranslation: _exampleTranslation,),
+                // 用户输入框
+                _Input(
+                  textEditingController: _textEditingController,
+                  updateTypedWord: _updateTypedWord,
+                  targetWord: _targetWord,
+                ),
+              ],
             ),
+            const SizedBox(),
+            const SizedBox(),
           ],
         ],
       ),
@@ -323,6 +334,7 @@ class _ProgressIndicator extends StatelessWidget {
     // 检查分母是否为0，避免Infinity或NaN
     double progress = totalCount == 0 ? 0.0 : learnedCount / totalCount;
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
@@ -338,7 +350,7 @@ class _ProgressIndicator extends StatelessWidget {
         ),
         const SizedBox(height: 5),
         Text(
-          '${(progress * 100).toStringAsFixed(1)}%',
+          '学习进度：${(progress * 100).toStringAsFixed(2)}%',   // 格式化 两位小数
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
       ],
@@ -479,6 +491,7 @@ class _InputState extends State<_Input> {
       child: TextField(
         controller: widget.textEditingController,
         textAlign: TextAlign.center,
+        keyboardType: TextInputType.visiblePassword,
         onChanged: widget.updateTypedWord,
         maxLength: widget.targetWord.length,
         decoration: const InputDecoration(

@@ -61,7 +61,8 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
         ),
       ),
       child: Card(
-        color: Theme.of(context).colorScheme.secondary,
+        color: Theme.of(context).colorScheme.secondary.withAlpha(240),
+        elevation: 2,
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Column(

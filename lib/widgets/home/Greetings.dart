@@ -58,7 +58,7 @@ class _GreetingsState extends State<Greetings> {
                 style: TextStyle(
                     fontWeight: FontWeight.w400,
                     fontSize: widget.userNameSize - 10,
-                    color: Theme.of(context).primaryColor),
+                    color: Theme.of(context).colorScheme.primary),
               ),
               Text(
                 name,

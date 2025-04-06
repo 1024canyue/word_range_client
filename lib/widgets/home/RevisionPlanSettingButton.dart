@@ -33,13 +33,13 @@ class _RevisionPlanSettingButtonState extends State<RevisionPlanSettingButton> {
         child: ElevatedButton(
             style: ButtonStyle(
               padding: WidgetStateProperty.all(const EdgeInsets.all(0)),
-              backgroundColor: MaterialStateProperty.all(Theme.of(context).colorScheme.primary),
+              backgroundColor: WidgetStateProperty.all(Theme.of(context).colorScheme.primary),
               shape: WidgetStateProperty.all(
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
             onPressed: toSetRevisionPlanView,
-            child: Icon(Icons.settings,color: Theme.of(context).colorScheme.onSecondary,)
+            child: const Icon(Icons.settings,color: Colors.white,)
         )
     );
   }

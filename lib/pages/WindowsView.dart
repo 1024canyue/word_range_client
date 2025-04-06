@@ -127,8 +127,8 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
             labelType: NavigationRailLabelType.all,
             groupAlignment: 1,
             minWidth: 80,
-            selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
-            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            selectedIconTheme: const IconThemeData(color: Colors.white),
+            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
             indicatorColor: Theme.of(context).colorScheme.primary,
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(

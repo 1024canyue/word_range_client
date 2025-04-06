@@ -115,7 +115,7 @@ class _NewWordCard extends StatelessWidget {
                   ),
                 ],
               ),
-              PartingLine(color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.7),),
+              PartingLine(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.7),),
               Text(
                 "本项影响学习计划的每日学习新词数量，系统会根据用户指定的学习计划调整每日学习新词数量，请根据自身情况选择。",
                 style: TextStyle(
@@ -170,7 +170,7 @@ class _OldWordCard extends StatelessWidget {
                   ),
                 ],
               ),
-              PartingLine(color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.7),),
+              PartingLine(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.7),),
               Text(
                 "本项影响学习计划的每日复习数量，请根据自身情况填写。建议选择每日新词数量的2倍。",
                 style: TextStyle(
@@ -206,17 +206,17 @@ class _InputState extends State<_Input> {
         child: TextField(
           controller: widget.textEditingController,
           textAlign: TextAlign.center,
-          cursorColor: Theme.of(context).colorScheme.secondary,
+          cursorColor: Colors.white,
           style: TextStyle(
             fontSize: 17,
-            color: Theme.of(context).colorScheme.secondary,
+            color: Theme.of(context).colorScheme.onSecondary,
           ),
           keyboardType: TextInputType.number,
           onChanged: widget.onChanged,
           decoration:  InputDecoration(
             enabledBorder: UnderlineInputBorder(
               borderSide: BorderSide(
-                color: Theme.of(context).colorScheme.secondary,
+                color: Theme.of(context).colorScheme.onSecondary,
               ),
             ),
             focusedBorder: UnderlineInputBorder(
@@ -292,11 +292,11 @@ class _SaveButtonState extends State<_SaveButton> {
             ),
           ),
           onPressed: _saveData,
-          child: Text(
+          child: const Text(
             "保存并退出",
             style: TextStyle(
                 fontSize: 17,
-                color: Theme.of(context).colorScheme.secondary
+                color: Colors.white
             ),
           )
       ),

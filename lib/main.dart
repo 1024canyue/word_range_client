@@ -6,8 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 import 'package:window_manager/window_manager.dart';
 
-// 页面布局
 import 'bloc/UserBloc.dart';
+// 页面布局
 import "pages/PadView.dart";
 import "pages/PhoneView.dart";
 import "pages/WindowsView.dart";

@@ -1,9 +1,13 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_range_client/pojo/vo/WordBookVo.dart';
 
+import '../../pages/PadView.dart';
+import '../../pages/PhoneView.dart';
+import '../../pages/WindowsView.dart';
 import '../../pages/general/BookInfo.dart';
 
 /// 表示一个词书列表项的组件。
@@ -230,9 +234,15 @@ class _InfoButtonState extends State<_InfoButton> {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           padding: EdgeInsets.zero, // 移除内边距
+          backgroundColor: Theme.of(context).colorScheme.onPrimary.withAlpha(300)
         ),
         onPressed: _toBookInfoPage,
-        child: const Text("详情"),
+        child: Text(
+            "详情",
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSecondary,
+          ),
+        ),
       ),
     );
   }
@@ -251,6 +261,22 @@ class _ChangeButton extends StatefulWidget {
 
 class _ChangeButtonState extends State<_ChangeButton> {
 
+  Future<void> toHomePage() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDarkMode = prefs.getBool('isDarkMode') ?? false;
+
+    if(Platform.isAndroid){
+      final bool isMobileLayout = MediaQuery.of(context).size.width < 600;
+      if(isMobileLayout){
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PhoneView(isDarkMode: isDarkMode)));
+      }else{
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => PadView(isDarkMode: isDarkMode)));
+      }
+    }else{   // 目前只支持安卓、Windows
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => WindowsView(isDarkMode: isDarkMode)));
+    }
+  }
+
   /// 切换当前选择的词书，并将选择结果保存到本地存储。
   Future<void> _changeBook() async {
     final prefs = await SharedPreferences.getInstance();
@@ -260,7 +286,7 @@ class _ChangeButtonState extends State<_ChangeButton> {
     prefs.remove("last_review_completion_time");
     prefs.remove("cached_word_list");
     prefs.remove("cached_review_word_list");
-    Navigator.of(context).pop();
+    toHomePage();
   }
 
   @override
@@ -271,7 +297,7 @@ class _ChangeButtonState extends State<_ChangeButton> {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
             padding: EdgeInsets.zero, // 移除内边距
-            backgroundColor: Theme.of(context).colorScheme.onPrimary
+            backgroundColor: Colors.white.withAlpha(70)
         ),
         onPressed: (){
           _changeBook();

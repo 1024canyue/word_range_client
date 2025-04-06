@@ -37,7 +37,7 @@ class GlobalThemData {
   // 暗色模式
   static const ColorScheme darkColorScheme = ColorScheme(
     primary: Color(0xff1c729f),
-    secondary: Color(0xff0a3f5a),
+    secondary: Color(0xff506a7e),
     surface: Color(0xff120e0e),
     background: Color(0xff252e35),
     onBackground: Color(0x0DFFFFFF),

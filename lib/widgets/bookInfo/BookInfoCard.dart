@@ -14,6 +14,7 @@ class BookInfoCard extends StatelessWidget {
       width: double.infinity,
       child: Card(
           color: Theme.of(context).colorScheme.primaryContainer,
+          elevation: 4,
           child: Padding(
               padding: const EdgeInsets.all(15),
               child: Column(
@@ -35,14 +36,14 @@ class BookInfoCard extends StatelessWidget {
                           "-${bookVo.description}",
                           style: TextStyle(
                             fontSize: 14,
-                            color: Theme.of(context).colorScheme.secondary,
+                            color: Theme.of(context).colorScheme.onSecondary,
                           ),
                         ),
                         Text(
                           "-总词汇量：${bookVo.wordCount}",
                           style: TextStyle(
                             fontSize: 14,
-                            color: Theme.of(context).colorScheme.secondary,
+                            color: Theme.of(context).colorScheme.onSecondary,
                           ),
                         ),
                       ],
@@ -55,7 +56,7 @@ class BookInfoCard extends StatelessWidget {
                           "${bookVo.id}",
                           style: TextStyle(
                             fontSize: 10,
-                            color: Theme.of(context).colorScheme.secondary,
+                            color: Theme.of(context).colorScheme.onSecondary,
                           ),
                         ),
                       ],
