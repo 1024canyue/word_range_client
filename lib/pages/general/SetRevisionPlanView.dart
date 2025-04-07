@@ -99,7 +99,7 @@ class _NewWordCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
-                    "每日学习新词数量:",
+                    "每日新学词汇量:",
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -154,7 +154,7 @@ class _OldWordCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text(
-                    "每日学习新词数量:",
+                    "每日复习词汇量:",
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -172,7 +172,7 @@ class _OldWordCard extends StatelessWidget {
               ),
               PartingLine(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.7),),
               Text(
-                "本项影响学习计划的每日复习数量，请根据自身情况填写。建议选择每日新词数量的2倍。",
+                "本项影响学习计划的每日复习词汇量，请根据自身情况填写。建议选择每日新词数量的2倍。",
                 style: TextStyle(
                     fontSize: 12,
                     color: Theme.of(context).colorScheme.onSecondary

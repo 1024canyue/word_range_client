@@ -1,6 +1,6 @@
 <div align="center">
 <img src="https://gitee.com/canyue2048/word_range_client/raw/001/windows/runner/resources/app_icon.ico" width="120" height="120" alt="logo" />
-<p>单词靶场 v0.1.1</p>
+<p>单词靶场 v0.1.2</p>
 </div> 
 
 # 项目描述
@@ -22,16 +22,31 @@ APP支持安卓手机、平板、Windows PC三端使用，根据艾宾浩斯记�
 
 # 项目功能预览
 
-- 主要功能页面展示
+<!-- - 主要功能页面展示
 
 <div align="center">
-<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/preview_phone.jpg" />
+    <img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/preview_phone.jpg" />
+</div> -->
+
+
+- 多端适配
+<div align="center">
+    <img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/三端协同.png" width="70%" />
 </div>
 
 - 支持Pad手写笔输入
 
-- 多端适配
-<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/三端协同.png" />
-
 - 词书选择
-<img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/词书管理.png" />
+<div align="center">
+    <img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/词书管理.png" width="70%"/>
+</div>
+
+- 学习与复习(默写)
+<div align="center">
+    <img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/学习与复习.jpg" width="70%"/>
+</div>
+
+- 深色模式(实验性)
+<div align="center">
+    <img src="https://gitee.com/canyue2048/word_range_client/raw/master/assets/doc/images/深色模式.jpg" width="70%"/>
+</div>
