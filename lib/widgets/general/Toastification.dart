@@ -45,7 +45,7 @@ class Toastification {
       title: Text(msg),
       icon: const Icon(Icons.warning),
       alignment: Alignment.topCenter,
-      backgroundColor: const Color(0xfff6ae41),
+      backgroundColor: const Color(0xffd6934f),
       foregroundColor: GlobalThemData.lightColorScheme.background,
       autoCloseDuration: const Duration(seconds: 2),
     );

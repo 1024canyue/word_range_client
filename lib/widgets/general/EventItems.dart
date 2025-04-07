@@ -51,6 +51,7 @@ class _EventItemState extends State<EventItem> {
             borderRadius: BorderRadius.circular(15)   // 圆角
         ),
         elevation: 3,
+        color: Theme.of(context).colorScheme.secondary.withAlpha(170),
         child: InkWell(
           onTap: toEventDetailPage,
           child: Column(

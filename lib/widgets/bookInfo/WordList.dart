@@ -5,6 +5,7 @@ import 'package:word_range_client/widgets/general/PartingLine.dart';
 
 import '../../pojo/dto/PageDto.dart';
 import '../../pojo/queery/WordQuery.dart';
+import '../general/Toastification.dart';
 
 class Wordlist extends StatefulWidget {
   const Wordlist({super.key, required this.bookId, required this.wordCount});
@@ -61,7 +62,8 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
         ),
       ),
       child: Card(
-        color: Theme.of(context).colorScheme.secondary,
+        color: Theme.of(context).colorScheme.secondary.withAlpha(240),
+        elevation: 2,
         child: Padding(
           padding: const EdgeInsets.all(15),
           child: Column(
@@ -120,6 +122,7 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
 
   void _loadData() async {
     WordBookViewModel wordBookViewModel = WordBookViewModel();
+    Toastification toastification = Toastification(context: context);
     WordQuery wordQuery = WordQuery(
       bookId: widget.bookId,
       pageNo: _pageNo,
@@ -165,12 +168,7 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
       }
     } else {
       // 弹出通知
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("词书为空"),
-          duration: Duration(seconds: 3),
-        ),
-      );
+      toastification.showWarning("哦吼！这好像是本空词书");
     }
 
     // 更新 UI
@@ -188,10 +186,20 @@ class _WordlistState extends State<Wordlist> with TickerProviderStateMixin {
     return Column(
       children: [
         Expanded(
-          child: ListView(
-            key: _listKey,
-            children: _items,
-          ),
+          child: _items.isEmpty
+              ? Center(
+                  child: Text(
+                    "词书为空",
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.grey[600],
+                    ),
+                  ),
+                )
+              : ListView(
+                  key: _listKey,
+                  children: _items,
+                ),
         ),
         _buildBottomButton(),
       ],

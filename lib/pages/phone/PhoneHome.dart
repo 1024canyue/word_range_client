@@ -7,6 +7,8 @@ import 'package:word_range_client/widgets/home/StartButton.dart';
 import 'package:word_range_client/widgets/home/WeekImg.dart';
 import 'package:word_range_client/widgets/home/WordOfDay.dart';
 
+import '../../widgets/home/RevisionPlanSettingButton.dart';
+
 
 /// 手机端主页
 class PhoneHome extends StatefulWidget {
@@ -61,7 +63,13 @@ class _PhoneHomeState extends State<PhoneHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Greetings(),
-                        BookButton(onBookChanged: _onBookChanged,),
+                        Row(
+                          children: [
+                            BookButton(onBookChanged: _onBookChanged,),
+                            const SizedBox(width: 5,),
+                            const RevisionPlanSettingButton(),
+                          ],
+                        )
                       ],
                     ),
                     const WeekImg()
@@ -71,7 +79,7 @@ class _PhoneHomeState extends State<PhoneHome> {
               ],
             ),
             const SizedBox(),
-            const WordOfDay(word: "emancipation",translate: "解放、释放",),
+            const WordOfDay(),
             const SizedBox(height: 90,),
           ],
         ),

@@ -8,21 +8,22 @@ import 'package:word_range_client/pojo/vo/WordBookVo.dart';
 import '../../pages/general/BookListView.dart';
 
 class BookButton extends StatefulWidget {
-  BookButton({super.key,
-    this.width = 170.0, this.height = 28.0, required this.onBookChanged
+  const BookButton({super.key,
+    this.width = 160.0, this.height = 28.0, required this.onBookChanged
   });
 
   final double width;
   final double height;
   final VoidCallback onBookChanged;
 
-  String _name = "请选择词书";
 
   @override
   State<BookButton> createState() => _BookButtonState();
 }
 
 class _BookButtonState extends State<BookButton> {
+  String _name = "请选择词书";
+
 
   void toBookListPage() {
     Navigator.of(context).push(
@@ -44,7 +45,7 @@ class _BookButtonState extends State<BookButton> {
 
       if (mounted) {
         setState(() {
-          widget._name = selectedBookInfo.name!;
+          _name = selectedBookInfo.name!;
         });
       }
     } catch (e) {
@@ -76,19 +77,19 @@ class _BookButtonState extends State<BookButton> {
         child: ElevatedButton(
           onPressed: toBookListPage,
           style: ButtonStyle(
-            padding: MaterialStateProperty.all(const EdgeInsets.fromLTRB(10, 0, 10, 0)),
-            backgroundColor: MaterialStateProperty.all(Theme.of(context).colorScheme.primary),
-            shape: MaterialStateProperty.all(
+            padding: WidgetStateProperty.all(const EdgeInsets.fromLTRB(10, 0, 10, 0)),
+            backgroundColor: WidgetStateProperty.all(Theme.of(context).colorScheme.primary),
+            shape: WidgetStateProperty.all(
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _BookName(bookName: widget._name),
-              Icon(
+              _BookName(bookName: _name),
+              const Icon(
                 Icons.chevron_right,
-                color: Theme.of(context).colorScheme.background,
+                color: Colors.white,
               )
             ],
           ),
@@ -108,17 +109,17 @@ class _BookName extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Icon(
+        const Icon(
           Icons.book,
           size: 17,
-          color: Theme.of(context).colorScheme.background,
+          color: Colors.white,
         ),
         SizedBox.fromSize(size: const Size.fromWidth(5.0)),
         Text(
           bookName,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 11,
-            color: Theme.of(context).colorScheme.background,
+            color: Colors.white,
           ),
         )
       ],

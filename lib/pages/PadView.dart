@@ -11,7 +11,9 @@ import "pad/PadHome.dart";
 import "pad/PadProfile.dart";
 
 class PadView extends StatefulWidget {
-  const PadView({super.key});
+  final bool isDarkMode;
+
+  const PadView({super.key, required this.isDarkMode});
 
   @override
   State<PadView> createState() => _PadViewState();
@@ -25,11 +27,10 @@ class _PadViewState extends State<PadView> {
     BlocProvider.of<UserBloc>(context).add(LoadUser());
   }
 
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: GlobalThemData.lightThemeData,
+      theme: widget.isDarkMode ? GlobalThemData.darkThemeData : GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _Tabs(),
     );
@@ -118,8 +119,8 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
             labelType: NavigationRailLabelType.all,
             groupAlignment: 0,
             minWidth: 110,
-            selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
-            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            selectedIconTheme: const IconThemeData(color: Colors.white),
+            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
             indicatorColor: Theme.of(context).colorScheme.primary,
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(

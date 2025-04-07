@@ -92,9 +92,10 @@ class HttpService {
       // 准备基础请求参数
       final prefs = await SharedPreferences.getInstance();
 
+      print("queryParameters:$queryParameters");
       // 构建 URL（每次循环重新构建确保参数正确）
       final Uri url = queryParameters != null
-          ? Uri.parse('$_baseUrl/$path').replace(queryParameters: queryParameters)
+          ? Uri.parse('$_baseUrl/$path').replace(queryParameters: queryParameters.map((key, value) => MapEntry(key, value?.toString())))
           : Uri.parse('$_baseUrl/$path');
 
       // 处理请求头
@@ -110,7 +111,7 @@ class HttpService {
 
       // 发送请求
       response = await http.get(url, headers: defaultHeaders);
-
+      // print(response.body);
       // 处理 403 需要重试的情况
       if (response.statusCode == 403 && attempt < maxRetry) {
         final phone = prefs.getString("phone");

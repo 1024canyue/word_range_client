@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class GlobalThemData {
   static final Color _lightFocusColor = Colors.black.withOpacity(0.12);
   static final Color _darkFocusColor = Colors.white.withOpacity(0.12);
@@ -11,7 +10,12 @@ class GlobalThemData {
     return ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        focusColor: focusColor
+        focusColor: focusColor,
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: colorScheme.surface,
+          selectionColor: colorScheme.onSurface.withOpacity(0.3),
+          selectionHandleColor: colorScheme.surface.withOpacity(0.75),
+        ),
     );
   }
 
@@ -25,26 +29,23 @@ class GlobalThemData {
     onError: Color(0xfff6416c),
     background: Colors.white,
     onBackground: Colors.white,
-    surface: Color(0xFFFAFBFB),
-    onSurface: Color(0xFF241E30),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xff131313),
     brightness: Brightness.light,
   );
 
-  //  暗色模式 先放一边
+  // 暗色模式
   static const ColorScheme darkColorScheme = ColorScheme(
-    primary: Color(0xFFFF8383),
-    secondary: Color(0xFF4D1F7C),
-    surface: Color(0xFF1F1929),
-    background: Color(0xFF241E30),
+    primary: Color(0xff1c729f),
+    secondary: Color(0xff506a7e),
+    surface: Color(0xff120e0e),
+    background: Color(0xff252e35),
     onBackground: Color(0x0DFFFFFF),
-    error: Colors.redAccent,
-    onError: Colors.white,
+    error: Color(0xffd86f8b),
+    onError: Color(0xfff6416c),
     onPrimary: Colors.white,
     onSecondary: Colors.white,
     onSurface: Colors.white,
     brightness: Brightness.dark,
   );
-
 }
-
-

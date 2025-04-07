@@ -11,7 +11,9 @@ import "windows/WindowsHome.dart";
 import "windows/WindowsProfile.dart";
 
 class WindowsView extends StatefulWidget {
-  const WindowsView({super.key});
+  final bool isDarkMode;
+
+  const WindowsView({super.key, required this.isDarkMode});
 
   @override
   State<WindowsView> createState() => _WindowsViewState();
@@ -28,7 +30,7 @@ class _WindowsViewState extends State<WindowsView> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: GlobalThemData.lightThemeData,
+      theme: widget.isDarkMode ? GlobalThemData.darkThemeData : GlobalThemData.lightThemeData,
       debugShowCheckedModeBanner: false,
       home: const _Tabs(),
     );
@@ -125,8 +127,8 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
             labelType: NavigationRailLabelType.all,
             groupAlignment: 1,
             minWidth: 80,
-            selectedIconTheme: IconThemeData(color: Theme.of(context).colorScheme.background),
-            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.primary),
+            selectedIconTheme: const IconThemeData(color: Colors.white),
+            selectedLabelTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
             indicatorColor: Theme.of(context).colorScheme.primary,
             destinations: const <NavigationRailDestination>[
               NavigationRailDestination(

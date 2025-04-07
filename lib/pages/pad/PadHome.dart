@@ -5,6 +5,7 @@ import 'package:word_range_client/widgets/home/StartButton.dart';
 import 'package:word_range_client/widgets/home/WordOfDay.dart';
 
 import '../../widgets/home/BookButton.dart';
+import '../../widgets/home/RevisionPlanSettingButton.dart';
 import '../../widgets/home/WeekImg.dart';
 import '../general/Exercise.dart';
 
@@ -50,7 +51,13 @@ class _PadHomeState extends State<PadHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Greetings(),
-                        BookButton(onBookChanged: _onBookChanged,),
+                        Row(
+                          children: [
+                            BookButton(onBookChanged: _onBookChanged,),
+                            const SizedBox(width: 5,),
+                            const RevisionPlanSettingButton(),
+                          ],
+                        )
                       ],
                     ),
                     const WeekImg()
@@ -60,7 +67,7 @@ class _PadHomeState extends State<PadHome> {
               ],
             ),
             const SizedBox(),
-            const WordOfDay(word: "emancipation",translate: "解放、释放",size: 60,),
+            const WordOfDay(size: 60,),
             const SizedBox(height: 90,),
           ],
         ),

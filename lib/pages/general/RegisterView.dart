@@ -102,35 +102,42 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
             decoration: const InputDecoration(
               labelText: "用户名",
               hintText: "这将作为您的昵称",
+              hintStyle: TextStyle(color: Colors.grey),
               prefixIcon: Icon(Icons.people),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
           TextField(
             controller: _phoneController,
+            keyboardType: TextInputType.number,
             decoration: const InputDecoration(
               labelText: "手机号",
               hintText: "请输入您的手机号",
+              hintStyle: TextStyle(color: Colors.grey),
               prefixIcon: Icon(Icons.phone),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
           TextField(
             controller: _passwordController,
+            keyboardType: TextInputType.visiblePassword,
             obscureText: true,
             decoration: const InputDecoration(
               labelText: "密码",
               hintText: "请输入密码",
+              hintStyle: TextStyle(color: Colors.grey),
               prefixIcon: Icon(Icons.key),
               enabledBorder: UnderlineInputBorder(),
             ),
           ),
           TextField(
             controller: _rePasswordController,
+            keyboardType: TextInputType.visiblePassword,
             obscureText: true,
             decoration: const InputDecoration(
               labelText: "确认密码",
               hintText: "再次输入你的密码",
+              hintStyle: TextStyle(color: Colors.grey),
               prefixIcon: Icon(Icons.password),
               enabledBorder: UnderlineInputBorder(),
             ),
