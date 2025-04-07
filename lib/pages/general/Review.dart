@@ -238,7 +238,10 @@ class _ReviewState extends State<Review> {
             ),
             Column(
               children: [
-                _Word(targetWord: _targetWord, wordColors: _wordColors,),
+                _Word(
+                  targetWord: _showHiddenWord ? _targetWord : _targetWord.replaceAllMapped(RegExp(r'[^ ]'), (match) => '*'),
+                  wordColors: _wordColors,
+                ),
                 _Translation(targetTranslation: _targetTranslation,),
                 const SizedBox(height: 5,),
                 SizedBox(
