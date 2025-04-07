@@ -73,7 +73,7 @@ class _StartButtonState extends State<StartButton> with RouteAware {
             : theme.colorScheme.primary,
         foregroundColor: theme.colorScheme.onSecondary,
         child: Text(
-          _disabled ? "🚧请选择词书后继续🚧" : widget.title,
+          _disabled ? "🚧请在选择词书后继续🚧" : widget.title,
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w400,

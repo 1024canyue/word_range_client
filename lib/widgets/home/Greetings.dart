@@ -42,6 +42,20 @@ class _GreetingsState extends State<Greetings> {
     }
   }
 
+  String _getGreetingByTime() {
+    var hour = DateTime.now().hour;
+    if (hour >= 5 && hour < 9) {
+      return "早安，一起迎接新的一天";
+    } else if (hour >= 9 && hour < 12) {
+      return "上午好，来背背单词吧";
+    } else if (hour >= 12 && hour < 18) {
+      return "下午好，继续加油";
+    } else if (hour >= 18 && hour < 22) {
+      return "今天将结束，每天继续努力";
+    } else {
+      return "夜深了，记得休息";
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +82,7 @@ class _GreetingsState extends State<Greetings> {
             ],
           ),
           Text(
-            widget.greeting,
+            _getGreetingByTime(),
             style: const TextStyle(
                 fontWeight: FontWeight.w300,
                 // fontStyle: FontStyle.italic,
@@ -80,4 +94,3 @@ class _GreetingsState extends State<Greetings> {
     );
   }
 }
-

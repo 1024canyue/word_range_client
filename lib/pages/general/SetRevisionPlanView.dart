@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_range_client/widgets/general/PartingLine.dart';
 
+import '../../widgets/general/Toastification.dart';
+
 class SetRevisionPlanView extends StatelessWidget {
   const SetRevisionPlanView({super.key});
 
@@ -246,6 +248,7 @@ class _SaveButtonState extends State<_SaveButton> {
   //保存数据
   Future<void> _saveData() async {
     final prefs = await SharedPreferences.getInstance();
+    Toastification toastification = Toastification(context: context);
     String newWordText = widget.newWordTextEditingController.text;
     String oldWordText = widget.oldWordTextEditingController.text;
     // 两个必须为整数且大于0
@@ -258,19 +261,13 @@ class _SaveButtonState extends State<_SaveButton> {
           prefs.setInt("oldWordCount", oldWordCount);
           _goBack();
         }else{
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('您输入的值有误，请输入正整数')),
-          );
+          toastification.showError("您输入的值有误，请输入正整数");
         }
       }else{
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('内容不得为空')),
-        );
+        toastification.showError('请输入内容');
       }
     }catch(e){
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入正整数')),
-      );
+      toastification.showError('$e');
     }
   }
 
