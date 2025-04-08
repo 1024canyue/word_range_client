@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:word_range_client/res/TestEventItemVoList.dart';
 import 'package:word_range_client/widgets/general/Toastification.dart';
 
-import '../../pojo/vo/EventItemVo.dart';
+import '../../pojo/vo/EventVo.dart';
+import '../../res/TestEventVoList.dart';
 import '../../widgets/general/EventItems.dart';
 
 class EventPageView extends StatelessWidget {
@@ -49,10 +49,10 @@ class _EventPageViewBody extends StatelessWidget {
   List<Widget> _initItems(){
     List<Widget> tempList = [];
     // tempList.add(WeeklyTrend());
-    for(var i = 0; i < testEventItemVoData.length; i++){
-      EventItemVo testEventItemVo = testEventItemVoData[i];
+    for(var i = 0; i < testEventVoData.length; i++){
+      EventVo testEventVo = testEventVoData[i];
       tempList.add(
-          EventItem(eventItemVo: testEventItemVo)
+          EventItem(eventVo: testEventVo)
       );
     }
 

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:word_range_client/pojo/vo/EventItemVo.dart';
 
 import '../../pages/general/EventDetailView.dart';
+import '../../pojo/vo/EventVo.dart';
 
 class EventItem extends StatefulWidget {
-  const EventItem({super.key, required this.eventItemVo,});
+  const EventItem({super.key, required this.eventVo,});
 
-  final EventItemVo eventItemVo;
+  final EventVo eventVo;
 
 
   @override
@@ -16,22 +16,27 @@ class EventItem extends StatefulWidget {
 class _EventItemState extends State<EventItem> {
 
   Widget _initRemainingDaysTips(){
-    int? remainingDays = widget.eventItemVo.remainingDays;
-    if(remainingDays != null){
+    String? endDate = widget.eventVo.endDate;
+    if(endDate != null){
+      DateTime endDateTime = DateTime.parse(endDate);
+      print(endDateTime);
+      DateTime now = DateTime.now();
+      Duration difference = endDateTime.difference(now);
+      int remainingDays = difference.inDays;
       return _RemainingDaysTips(remainingDay: remainingDays);
     }
     return const SizedBox();
   }
 
   DecorationImage _initImage(){
-    return widget.eventItemVo.imageUrl == null ?
+    return widget.eventVo.imageUrl == null ?
     const DecorationImage(
         fit: BoxFit.cover,
         image: AssetImage("assets/images/Default_event_picture.png")
     ):
     DecorationImage(
         fit: BoxFit.cover,
-        image: NetworkImage(widget.eventItemVo.imageUrl!)
+        image: NetworkImage(widget.eventVo.imageUrl!)
     );
   }
 
@@ -39,7 +44,7 @@ class _EventItemState extends State<EventItem> {
     // TODO:到时候这里 判断也没有 rountName，决定跳转到哪个页面
     Navigator.of(context).push(
         MaterialPageRoute(
-            builder: (context) => EventDetailView(eventItemVo: widget.eventItemVo,)
+            builder: (context) => EventDetailView(eventVo: widget.eventVo,)
         )
     );
   }
@@ -59,7 +64,7 @@ class _EventItemState extends State<EventItem> {
               Stack(
                 children: [
                   Hero(
-                      tag: "event_${widget.eventItemVo.id}_image",
+                      tag: "event_${widget.eventVo.id}_image",
                       child: AspectRatio(
                         aspectRatio: 16/9,   // 16:9
                         child: Container(
@@ -75,10 +80,10 @@ class _EventItemState extends State<EventItem> {
               ),
               ListTile(
                 title: Text(
-                  widget.eventItemVo.title,
+                  widget.eventVo.title!,
                   style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
-                subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
+                subtitle: Text("-- ${widget.eventVo.subTitle}"),
               )
             ],
           ),

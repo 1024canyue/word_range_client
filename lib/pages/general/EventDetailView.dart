@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../pojo/vo/EventItemVo.dart';
+import '../../pojo/vo/EventVo.dart';
 import '../../res/TestEventDetaiData.dart';
 import '../../widgets/general/MsgDialog.dart';
 import '../../widgets/general/Toastification.dart';
 
 class EventDetailView extends StatefulWidget {
-  const EventDetailView({super.key, required this.eventItemVo});
+  const EventDetailView({super.key, required this.eventVo});
 
-  final EventItemVo eventItemVo;
+  final EventVo eventVo;
 
   @override
   State<EventDetailView> createState() => _EventDetailViewState();
@@ -28,9 +28,9 @@ class _EventDetailViewState extends State<EventDetailView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.eventItemVo.title),
+        title: Text(widget.eventVo.title!),
       ),
-      body: EventDetailViewBody(eventItemVo: widget.eventItemVo,),
+      body: EventDetailViewBody(eventVo: widget.eventVo,),
       floatingActionButton: SizedBox(
         width: MediaQuery.of(context).size.width * 0.55,
         height: 50,
@@ -51,9 +51,9 @@ class _EventDetailViewState extends State<EventDetailView> {
 }
 
 class EventDetailViewBody extends StatefulWidget {
-  const EventDetailViewBody({super.key, required this.eventItemVo});
+  const EventDetailViewBody({super.key, required this.eventVo});
 
-  final EventItemVo eventItemVo;
+  final EventVo eventVo;
 
   @override
   State<EventDetailViewBody> createState() => _EventDetailViewBodyState();
@@ -76,15 +76,19 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
   }
 
   Image _initImage(){
-    return widget.eventItemVo.imageUrl == null ?
+    return widget.eventVo.imageUrl == null ?
     Image.asset("assets/images/Default_event_picture.png",fit: BoxFit.cover,):
-    Image.network(widget.eventItemVo.imageUrl!,fit: BoxFit.cover,);
+    Image.network(widget.eventVo.imageUrl!,fit: BoxFit.cover,);
   }
 
   // 剩余时间提示
   Widget _initRemainingDaysTips(){
-    int? remainingDays = widget.eventItemVo.remainingDays;
-    if(remainingDays != null){
+    String? endDate = widget.eventVo.endDate;
+    if(endDate != null){
+      DateTime endDateTime = DateTime.parse(endDate);
+      DateTime now = DateTime.now();
+      Duration difference = endDateTime.difference(now);
+      int remainingDays = difference.inDays;
       return _RemainingDaysTips(remainingDay: remainingDays);
     }
     return const SizedBox();
@@ -125,8 +129,8 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.eventItemVo.title,style: const TextStyle(fontSize: 26,fontWeight: FontWeight.w600),),
-                    Text(widget.eventItemVo.subTitle,style: const TextStyle(fontSize: 17),),
+                    Text(widget.eventVo.title!,style: const TextStyle(fontSize: 26,fontWeight: FontWeight.w600),),
+                    Text(widget.eventVo.subTitle!,style: const TextStyle(fontSize: 17),),
                   ],
                 ),
                 _initRemainingDaysTips(),
@@ -157,7 +161,7 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
           width: MediaQuery.of(context).size.width,
           height: 250,
           child: Hero(
-            tag: "event_${widget.eventItemVo.id}_image",
+            tag: "event_${widget.eventVo.id}_image",
             child: _initImage(),
           ),
         ),
