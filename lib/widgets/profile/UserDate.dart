@@ -10,7 +10,7 @@ class UserData extends StatelessWidget {
       child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _UserDataItem(title: "已坚持",value: "12天"),
+            _UserDataItem(title: "已注册",value: "12天"),
             _UserDataItem(title: "已过招",value: "123"),
             _UserDataItem(title: "已掌握",value: "32"),
           ]
@@ -29,9 +29,19 @@ class _UserDataItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
         children: [
-          Text(value,style: const TextStyle(fontSize: 27,fontWeight: FontWeight.w500),),
+          Text(value,style: const TextStyle(
+              fontSize: 27,
+              fontWeight: FontWeight.w500,
+              color: Colors.white
+            ),
+          ),
           const SizedBox(height: 5,),
-          Text(title,style: const TextStyle(fontSize: 15,fontWeight: FontWeight.w300))
+          Text(title,style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w300,
+              color: Colors.white
+            )
+          )
         ]
     );
   }
