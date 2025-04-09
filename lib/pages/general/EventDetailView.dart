@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:word_range_client/widgets/general/PartingLine.dart';
 
+import '../../pojo/vo/ConditionVo.dart';
 import '../../pojo/vo/EventVo.dart';
-import '../../res/TestEventDetaiData.dart';
+import '../../viewModels/EventViewModel.dart';
 import '../../widgets/general/MsgDialog.dart';
 import '../../widgets/general/Toastification.dart';
 
@@ -36,11 +38,11 @@ class _EventDetailViewState extends State<EventDetailView> {
         height: 50,
         child: FloatingActionButton(
           onPressed: showConfirmationDialog,
-          child: Text(
+          child: const Text(
             "立即参加",
             style: TextStyle(
                 fontSize: 17,
-                color: Theme.of(context).colorScheme.background
+                color: Colors.white
             ),
           ),
         ),
@@ -113,12 +115,13 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
   // 活动详情内容卡片
   Widget _buildDetailCard(){
     return Card(
-      elevation: 5,
-      shape: RoundedRectangleBorder(              // 形状
-          borderRadius: BorderRadius.circular(10)   // 圆角
+      elevation: 10, // 增加阴影效果
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15) // 增加圆角
       ),
+      margin: const EdgeInsets.all(10), // 增加外边距
       child: Padding(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(20), // 增加内边距
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,8 +132,22 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.eventVo.title!,style: const TextStyle(fontSize: 26,fontWeight: FontWeight.w600),),
-                    Text(widget.eventVo.subTitle!,style: const TextStyle(fontSize: 17),),
+                    Text(
+                      widget.eventVo.title!,
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 8), // 增加间距
+                    Text(
+                      widget.eventVo.subTitle!,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.black54,
+                      ),
+                    ),
                   ],
                 ),
                 _initRemainingDaysTips(),
@@ -140,16 +157,64 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
               height: 20,
               child: Divider(
                 height: 1.0,
-                color: Colors.black54,
+                color: Colors.black38,
               ),
             ),
             Text(
-              TestEventDetaiData(),
-              style: const TextStyle(fontSize: 15),
+              widget.eventVo.detail!,
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.black87,
+                height: 1.5, // 增加行高
+              ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildConditionCard(){
+    return FutureBuilder<List<ConditionVo>>(
+      future: EventViewModel.getConditionListByEvent(widget.eventVo.id!),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(child: Text('暂无活动条件'));
+        } else {
+          return SizedBox(
+            width: double.infinity,
+            child: Card(
+              elevation: 5,
+              margin: const EdgeInsets.all(10), // 增加外边距
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text("活动条件", style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w600
+                    )),
+                    const PartingLine(),
+                    ...snapshot.data!.map((condition) => Text(
+                      '- ${condition.name}',
+                      style: const TextStyle(fontSize: 17),
+                    )).toList(),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+      },
     );
   }
 
@@ -168,11 +233,16 @@ class _EventDetailViewBodyState extends State<EventDetailViewBody> {
         AnimatedContainer(
           margin: const EdgeInsets.fromLTRB(8, 10, 8, 80),
           duration: const Duration(milliseconds: 300),
-          curve: Curves.decelerate,
+          curve: Curves.easeOut,
           transform: Matrix4.translationValues(0, _isLoading ? _yOffset : 0, 0),
           child: _isLoading ?
           _buildLoadingIndicator() :   // 加载提示
-          _buildDetailCard()
+          Column(
+            children: [
+              _buildConditionCard(),
+              _buildDetailCard(),
+            ],
+          )
         )
       ],
     );

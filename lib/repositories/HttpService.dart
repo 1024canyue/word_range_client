@@ -173,7 +173,7 @@ class HttpService {
       }
 
 
-      // print("Attempt $attempt: URL:$url; headers:$defaultHeaders");
+      print("Attempt $attempt: URL:$url; headers:$defaultHeaders");
 
       // 发送请求
       response = await http.get(url, headers: defaultHeaders);
