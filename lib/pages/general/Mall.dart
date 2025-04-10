@@ -47,13 +47,30 @@ class _MallBodyState extends State<_MallBody> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16.0),
-      children: [
-        _buildPointsCard(),
-        const SizedBox(height: 16.0),
-        _buildProductGrid(),
-      ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+      child: Center(
+          child: Column(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: _buildPointsCard(),
+              ),
+              Expanded(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: ListView(
+                    padding: const EdgeInsets.all(16.0),
+                    children: [
+                      const SizedBox(height: 16.0),
+                      _buildProductGrid(),
+                    ],
+                  ),
+                ),
+              )
+            ],
+          )
+      ),
     );
   }
 
@@ -101,7 +118,7 @@ class _MallBodyState extends State<_MallBody> {
         crossAxisCount: 2,
         crossAxisSpacing: 16.0,
         mainAxisSpacing: 16.0,
-        childAspectRatio: 0.6,
+        childAspectRatio: 1/1.7,
       ),
       itemCount: testTradeData.length, // 使用 testTradeData 的长度
       itemBuilder: (context, index) {

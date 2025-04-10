@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:word_range_client/pages/general/ApplicationInfo.dart';
 
 import '../../pages/general/AccountEdit.dart';
+import '../../pages/general/SettingPage.dart';
 
 class Features extends StatefulWidget {
   const Features({super.key});
@@ -28,12 +29,20 @@ class _FeaturesState extends State<Features> {
     );
   }
 
+  void _toSettingPage(){
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => const SettingPage()
+        )
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
       children:  [
         _FeaturesItem(icon: Icons.account_box,title: "我的账户信息",onPressed: _toAccountEditPage,),
-        _FeaturesItem(icon: Icons.settings,title: "设置",onPressed: (){},),
+        _FeaturesItem(icon: Icons.settings,title: "设置",onPressed: _toSettingPage,),
         _FeaturesItem(icon: Icons.info,title: "关于APP",onPressed: _toAppInfoPage,),
       ],
     );

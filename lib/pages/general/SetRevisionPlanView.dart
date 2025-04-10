@@ -58,22 +58,27 @@ class _SetRevisionPlanBodyState extends State<_SetRevisionPlanBody> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(15),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const SizedBox(),
-           Column(
-            children: [
-              _NewWordCard(newWordTextEditingController: _newWordTextEditingController,),
-              const SizedBox(height: 5,),
-              _OldWordCard(oldWordTextEditingController: _oldWordTextEditingController,)
-            ],
-          ),
-          _SaveButton(newWordTextEditingController: _newWordTextEditingController,
-              oldWordTextEditingController: _oldWordTextEditingController)
-        ],
+    return Center(
+      child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const SizedBox(),
+                Column(
+                  children: [
+                    _NewWordCard(newWordTextEditingController: _newWordTextEditingController,),
+                    const SizedBox(height: 5,),
+                    _OldWordCard(oldWordTextEditingController: _oldWordTextEditingController,)
+                  ],
+                ),
+                _SaveButton(newWordTextEditingController: _newWordTextEditingController,
+                    oldWordTextEditingController: _oldWordTextEditingController)
+              ],
+            ),
+          )
       ),
     );
   }
