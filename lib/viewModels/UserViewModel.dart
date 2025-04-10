@@ -5,6 +5,7 @@ import 'package:word_range_client/pojo/vo/UserVo.dart';
 import 'package:word_range_client/repositories/UserRepository.dart';
 
 import '../pojo/Result.dart';
+import '../pojo/dto/UserDto.dart';
 
 
 class UserViewModel {
@@ -67,6 +68,30 @@ class UserViewModel {
 
   Future<Result> getRegisterDays() async{
     Result result = await UserRepository.getRegisterDays();
+    return result;
+  }
+
+  Future<Result> updateUser(UserDto userDto) async {
+    Result result = await UserRepository.updateUser(userDto);
+    if(result.code == 1){
+      final prefs = await SharedPreferences.getInstance();
+      final userJson = prefs.getString("currentUser");
+      if (userJson != null) {
+        UserVo user = UserVo.fromJson(json.decode(userJson));
+        user.name = userDto.name;
+        user.signature = userDto.signature;
+        saveCurrentUserToLocalStorage(json.encode(user));
+      }
+    }
+    return result;
+  }
+
+  Future<Result> deleteUser() async {
+    Result result = await UserRepository.deleteUser();
+    if(result.code == 1){
+      final prefs = await SharedPreferences.getInstance();
+      prefs.clear();
+    }
     return result;
   }
 
