@@ -7,8 +7,8 @@ import "../pojo/vo/UserVo.dart";
 import "general/EventPageView.dart";
 // 安卓平板
 import "general/GeneralWelcome.dart";
+import "general/Profile.dart";
 import "pad/PadHome.dart";
-import "pad/PadProfile.dart";
 
 class PadView extends StatefulWidget {
   final bool isDarkMode;
@@ -83,7 +83,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
   final List<Widget> _pages = [
     const PadHome(),
     const EventPageView(),
-    const PadProfile(),
+    const Profile(),
   ];
 
   final List<String> _pageName = [

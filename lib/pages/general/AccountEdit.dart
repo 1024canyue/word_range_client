@@ -67,7 +67,8 @@ class _AccountEditState extends State<AccountEdit> {
         backgroundColor: Theme.of(context).colorScheme.primary,
         actions: const [_DeletionConfirmationButton()],
       ),
-      body: _AccountEditBody(
+      body:
+      _AccountEditBody(
         nameController: _nameController,
         signatureController: _signatureController,
       ),
@@ -157,26 +158,29 @@ class _AccountEditBodyState extends State<_AccountEditBody> {
         padding: const EdgeInsets.all(10),
         color: Theme.of(context).colorScheme.primary,
       child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const SizedBox(),
-            _initImage(),
-            SizedBox(
-              height: 270,
-                child: ListView(
-                  children:  [
-                    _EditCard(
-                      nameController: widget.nameController,
-                      signatureController: widget.signatureController
-                    ),
-                  ],
-                )
-            ),
-            const SizedBox(),
-            const SizedBox(),
-          ],
-        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 800),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const SizedBox(),
+              _initImage(),
+              SizedBox(
+                  height: 270,
+                  child: ListView(
+                    children:  [
+                      _EditCard(
+                          nameController: widget.nameController,
+                          signatureController: widget.signatureController
+                      ),
+                    ],
+                  )
+              ),
+              const SizedBox(),
+              const SizedBox(),
+            ],
+          ),
+        )
       )
     );
   }

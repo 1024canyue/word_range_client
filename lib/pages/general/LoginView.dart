@@ -113,50 +113,55 @@ class _LoginViewBodyState extends State<_LoginViewBody> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-        padding: const EdgeInsets.all(25),
-        child: ListView(
-          children: [
-            const SizedBox(height: 20,),
-            const Text("账号密码登录",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
-            const SizedBox(height: 40,),
-            TextField(
-              controller: _phoneController,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "账户",
-                hintText: "请输入您注册时的手机号",
-                hintStyle: TextStyle(color: Colors.grey),
-                prefixIcon: Icon(Icons.people),
-                enabledBorder: UnderlineInputBorder(),
+      padding: const EdgeInsets.all(20),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView(
+            children: [
+              const SizedBox(height: 20,),
+              const Text("账号密码登录",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
+              const SizedBox(height: 40,),
+              TextField(
+                controller: _phoneController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: "账户",
+                  hintText: "请输入您注册时的手机号",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.people),
+                  enabledBorder: UnderlineInputBorder(),
+                ),
               ),
-            ),
-            const SizedBox(height: 12,),
-            TextField(
-              obscureText: true,
-              controller: _passwordController,
-              keyboardType: TextInputType.visiblePassword,
-              decoration: const InputDecoration(
+              const SizedBox(height: 12,),
+              TextField(
+                obscureText: true,
+                controller: _passwordController,
+                keyboardType: TextInputType.visiblePassword,
+                decoration: const InputDecoration(
                   labelText: "密码",
                   hintText: "请输入密码",
                   hintStyle: TextStyle(color: Colors.grey),
                   prefixIcon: Icon(Icons.key),
                   enabledBorder: UnderlineInputBorder(),
+                ),
               ),
-            ),
-            const SizedBox(height: 20,),
-            Hero(
-                tag: "ApplyButton",
-                child: _LoginButton(login: login,)
-            ),
-            const SizedBox(height: 10,),
-            const _RegisterButton(),
-            const SizedBox(height: 5,),
-            TextButton(
-                onPressed: showHelpDialog,
-                child: const Text("我遇到了问题")
-            ),
-          ],
+              const SizedBox(height: 20,),
+              Hero(
+                  tag: "ApplyButton",
+                  child: _LoginButton(login: login,)
+              ),
+              const SizedBox(height: 10,),
+              const _RegisterButton(),
+              const SizedBox(height: 5,),
+              TextButton(
+                  onPressed: showHelpDialog,
+                  child: const Text("我遇到了问题")
+              ),
+            ],
+          ),
         ),
+      ),
     );
   }
 }
