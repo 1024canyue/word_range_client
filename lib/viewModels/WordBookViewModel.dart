@@ -102,4 +102,12 @@ class WordBookViewModel{
     return List<Map<String, dynamic>>.from(result.data);
   }
 
+  Future<Result> getReviewedWordCount() async {
+    return await WordBookRepository.getReviewedWordCount();
+  }
+
+  Future<Result> getMasteredWordCount() async {
+    return await WordBookRepository.getMasteredWordCount();
+  }
+
 }

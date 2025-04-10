@@ -42,5 +42,14 @@ class UserRepository{
     }
   }
 
+  static Future<Result> getRegisterDays() async {
+    try{
+      Result result = await _httpService.get("apiV1/user/registerDays");
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
 
 }

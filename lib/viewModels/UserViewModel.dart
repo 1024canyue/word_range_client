@@ -65,4 +65,11 @@ class UserViewModel {
   }
 
 
+  Future<Result> getRegisterDays() async{
+    Result result = await UserRepository.getRegisterDays();
+    return result;
+  }
+
+
+
 }
