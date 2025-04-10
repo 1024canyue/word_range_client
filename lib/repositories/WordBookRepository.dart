@@ -93,4 +93,24 @@ class WordBookRepository{
     }
   }
 
+  // 获取已过招单词数量
+  static Future<Result> getReviewedWordCount() async {
+    try{
+      Result result = await _httpService.get("apiV1/review/getReviewedWordCount");
+      return result;
+    }catch(e){
+      throw Exception("获取已过招单词数量失败：$e");
+    }
+  }
+
+  // 获取已掌握单词数量
+  static Future<Result> getMasteredWordCount() async {
+    try{
+      Result result = await _httpService.get("apiV1/review/getMasteredWordCount");
+      return result;
+    }catch(e){
+      throw Exception("获取已掌握单词数量失败：$e");
+    }
+  }
+
 }

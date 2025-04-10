@@ -91,84 +91,89 @@ class _RegisterViewBodyState extends State<_RegisterViewBody> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(25),
-      child: ListView(
-        children: [
-          const SizedBox(height: 20,),
-          const Text("注册新账号",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
-          const SizedBox(height: 40,),
-          TextField(
-            controller: _nameController,
-            decoration: const InputDecoration(
-              labelText: "用户名",
-              hintText: "这将作为您的昵称",
-              hintStyle: TextStyle(color: Colors.grey),
-              prefixIcon: Icon(Icons.people),
-              enabledBorder: UnderlineInputBorder(),
-            ),
-          ),
-          TextField(
-            controller: _phoneController,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: "手机号",
-              hintText: "请输入您的手机号",
-              hintStyle: TextStyle(color: Colors.grey),
-              prefixIcon: Icon(Icons.phone),
-              enabledBorder: UnderlineInputBorder(),
-            ),
-          ),
-          TextField(
-            controller: _passwordController,
-            keyboardType: TextInputType.visiblePassword,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: "密码",
-              hintText: "请输入密码",
-              hintStyle: TextStyle(color: Colors.grey),
-              prefixIcon: Icon(Icons.key),
-              enabledBorder: UnderlineInputBorder(),
-            ),
-          ),
-          TextField(
-            controller: _rePasswordController,
-            keyboardType: TextInputType.visiblePassword,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: "确认密码",
-              hintText: "再次输入你的密码",
-              hintStyle: TextStyle(color: Colors.grey),
-              prefixIcon: Icon(Icons.password),
-              enabledBorder: UnderlineInputBorder(),
-            ),
-          ),
-          SizedBox(
-            height: 60,
-            child: Row(
-              children: [
-                Checkbox(
-                    value: consentAgreement,
-                    checkColor: Theme.of(context).colorScheme.background,
-                    onChanged: (value){
-                      setState(() {
-                        consentAgreement = ! consentAgreement;
-                      });
-                    }
+      padding: const EdgeInsets.all(20),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView(
+            children: [
+              const SizedBox(height: 20,),
+              const Text("注册新账号",style: TextStyle(fontSize: 35,fontWeight: FontWeight.w600),),
+              const SizedBox(height: 40,),
+              TextField(
+                controller: _nameController,
+                decoration: const InputDecoration(
+                  labelText: "用户名",
+                  hintText: "这将作为您的昵称",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.people),
+                  enabledBorder: UnderlineInputBorder(),
                 ),
-                const Text("我已阅读并同意"),
-                TextButton(
-                    onPressed: toUserAgreementPage,
-                    child: const Text("《用户协议》")
-                )
-              ],
-            ),
+              ),
+              TextField(
+                controller: _phoneController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: "手机号",
+                  hintText: "请输入您的手机号",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.phone),
+                  enabledBorder: UnderlineInputBorder(),
+                ),
+              ),
+              TextField(
+                controller: _passwordController,
+                keyboardType: TextInputType.visiblePassword,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: "密码",
+                  hintText: "请输入密码",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.key),
+                  enabledBorder: UnderlineInputBorder(),
+                ),
+              ),
+              TextField(
+                controller: _rePasswordController,
+                keyboardType: TextInputType.visiblePassword,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: "确认密码",
+                  hintText: "再次输入你的密码",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(Icons.password),
+                  enabledBorder: UnderlineInputBorder(),
+                ),
+              ),
+              SizedBox(
+                height: 60,
+                child: Row(
+                  children: [
+                    Checkbox(
+                        value: consentAgreement,
+                        checkColor: Theme.of(context).colorScheme.background,
+                        onChanged: (value){
+                          setState(() {
+                            consentAgreement = ! consentAgreement;
+                          });
+                        }
+                    ),
+                    const Text("我已阅读并同意"),
+                    TextButton(
+                        onPressed: toUserAgreementPage,
+                        child: const Text("《用户协议》")
+                    )
+                  ],
+                ),
+              ),
+              Hero(
+                  tag: "ApplyButton",
+                  child: _RegisterButton(enable: consentAgreement,register: register,)
+              ),
+            ],
           ),
-          Hero(
-              tag: "ApplyButton",
-              child: _RegisterButton(enable: consentAgreement,register: register,)
-          ),
-        ],
-      ) ,
+        ),
+      ),
     );
   }
 }

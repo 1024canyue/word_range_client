@@ -97,9 +97,17 @@ class WordBookViewModel{
     }
   }
 
-  Future<Result> getRandomReviewWordListByEvent(int count) async {
+  Future<List<Map<String, dynamic>>> getRandomReviewWordListByEvent(int count) async {
     Result result = await WordBookRepository.getRandomReviewWordListByEvent(count);
-    return result;
+    return List<Map<String, dynamic>>.from(result.data);
+  }
+
+  Future<Result> getReviewedWordCount() async {
+    return await WordBookRepository.getReviewedWordCount();
+  }
+
+  Future<Result> getMasteredWordCount() async {
+    return await WordBookRepository.getMasteredWordCount();
   }
 
 }

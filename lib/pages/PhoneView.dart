@@ -7,8 +7,8 @@ import "../config/GlobalThemData.dart";
 import "general/EventPageView.dart";
 // 安卓手机
 import "general/GeneralWelcome.dart";
+import "general/Profile.dart";
 import "phone/PhoneHome.dart";
-import "phone/PhoneProfile.dart";
 
 class PhoneView extends StatefulWidget {
   final bool isDarkMode;
@@ -83,7 +83,7 @@ class _TabsViewState extends State<_TabsView> with SingleTickerProviderStateMixi
   final List<Widget> _pages = [
     const PhoneHome(),
     const EventPageView(),
-    const PhoneProfile(),
+    const Profile(),
   ];
 
   @override

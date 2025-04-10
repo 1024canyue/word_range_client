@@ -42,5 +42,41 @@ class UserRepository{
     }
   }
 
+  static Future<Result> getRegisterDays() async {
+    try{
+      Result result = await _httpService.get("apiV1/user/registerDays");
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
+  static Future<Result> updateUser(UserDto userDto) async {
+    try{
+      Result result = await _httpService.put("apiV1/user/info/ByJwt", userDto.toJson());
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
+  static Future<Result> deleteUser() async {
+    try{
+      Result result = await _httpService.delete("apiV1/user/info/ByJwt");
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
+  static Future<Result> getUserActivityIntegral() async {
+    try{
+      Result result = await _httpService.get("apiV1/user/activityIntegral/ByJwt");
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
 
 }

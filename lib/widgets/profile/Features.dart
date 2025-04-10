@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:word_range_client/pages/general/ApplicationInfo.dart';
 
+import '../../pages/general/AccountEdit.dart';
+import '../../pages/general/SettingPage.dart';
+
 class Features extends StatefulWidget {
   const Features({super.key});
 
@@ -10,10 +13,26 @@ class Features extends StatefulWidget {
 
 class _FeaturesState extends State<Features> {
 
-  void toAppInfoPage(){
+  void _toAppInfoPage(){
     Navigator.of(context).push(
         MaterialPageRoute(
             builder: (context) => const ApplicationInfo()
+        )
+    );
+  }
+
+  void _toAccountEditPage(){
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => const AccountEdit()
+        )
+    );
+  }
+
+  void _toSettingPage(){
+    Navigator.of(context).push(
+        MaterialPageRoute(
+            builder: (context) => const SettingPage()
         )
     );
   }
@@ -22,16 +41,13 @@ class _FeaturesState extends State<Features> {
   Widget build(BuildContext context) {
     return ListView(
       children:  [
-        _FeaturesItem(icon: Icons.video_camera_back,title: "我的视频",onPressed: (){},),
-        _FeaturesItem(icon: Icons.access_time_filled,title: "浏览历史",onPressed: (){},),
-        _FeaturesItem(icon: Icons.chat,title: "我的话题",onPressed: (){},),
-        _FeaturesItem(icon: Icons.star,title: "我的收藏",onPressed: (){},),
-        _FeaturesItem(icon: Icons.info,title: "关于APP",onPressed: toAppInfoPage,),
+        _FeaturesItem(icon: Icons.account_box,title: "我的账户信息",onPressed: _toAccountEditPage,),
+        _FeaturesItem(icon: Icons.settings,title: "设置",onPressed: _toSettingPage,),
+        _FeaturesItem(icon: Icons.info,title: "关于APP",onPressed: _toAppInfoPage,),
       ],
     );
   }
 }
-
 
 class _FeaturesItem extends StatelessWidget {
   const _FeaturesItem({super.key, required this.icon, required this.title, this.onPressed});

@@ -6,15 +6,21 @@ class UserProfile extends StatelessWidget {
   final String userAvatarUrl;
   final String userSignature;
 
-  CircleAvatar _initImage(){
+  Widget _initImage(){
     return userAvatarUrl == "" ?
-    const CircleAvatar(
-      radius: 40,
-      backgroundImage: AssetImage("assets/images/Default_head.png"),
+    const Hero(
+        tag: "avatarImg",
+        child: CircleAvatar(
+          radius: 40,
+          backgroundImage: AssetImage("assets/images/Default_head.png"),
+        )
     ):
-    CircleAvatar(
-      radius: 40,
-      backgroundImage: NetworkImage(userAvatarUrl),
+    Hero(
+        tag: "avatarImg",
+        child: CircleAvatar(
+          radius: 40,
+          backgroundImage: NetworkImage(userAvatarUrl),
+        )
     );
   }
 
@@ -24,14 +30,14 @@ class UserProfile extends StatelessWidget {
       "这个人很懒，什么都没有留下",
       style: TextStyle(
           fontSize: 13,fontWeight: FontWeight.w300,
-          color: Colors.grey
+          color: Colors.white
       ),
     ):
     Text(
       userSignature,
       style: const TextStyle(
           fontSize: 13,fontWeight: FontWeight.w300,
-          color: Colors.grey
+          color: Colors.white
       ),
     );
   }
@@ -51,7 +57,12 @@ class UserProfile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(userName,style: const TextStyle(fontSize: 31,fontWeight: FontWeight.w500),),
+                    Text(userName,style: const TextStyle(
+                        fontSize: 31,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white
+                    ),
+                    ),
                     const SizedBox(height: 4,),
                     _initUserSignature(),
                   ],

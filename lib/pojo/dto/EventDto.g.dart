@@ -1,0 +1,29 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'EventDto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+EventDto _$EventDtoFromJson(Map<String, dynamic> json) => EventDto(
+      activityIntegral: (json['activityIntegral'] as num?)?.toInt(),
+      detail: json['detail'] as String?,
+      endDate: json['endDate'] as String?,
+      imageUrl: json['imageUrl'] as String?,
+      rountName: json['rountName'] as String?,
+      startDate: json['startDate'] as String?,
+      subTitle: json['subTitle'] as String?,
+      title: json['title'] as String?,
+    );
+
+Map<String, dynamic> _$EventDtoToJson(EventDto instance) => <String, dynamic>{
+      'activityIntegral': instance.activityIntegral,
+      'detail': instance.detail,
+      'endDate': instance.endDate,
+      'imageUrl': instance.imageUrl,
+      'rountName': instance.rountName,
+      'startDate': instance.startDate,
+      'subTitle': instance.subTitle,
+      'title': instance.title,
+    };

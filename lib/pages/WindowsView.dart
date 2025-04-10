@@ -7,8 +7,8 @@ import "../config/GlobalThemData.dart";
 import "../pojo/vo/UserVo.dart";
 import "general/EventPageView.dart";
 import "general/GeneralWelcome.dart";
+import "general/Profile.dart";
 import "windows/WindowsHome.dart";
-import "windows/WindowsProfile.dart";
 
 class WindowsView extends StatefulWidget {
   final bool isDarkMode;
@@ -84,7 +84,7 @@ class _TabViewState extends State<_TabView> with SingleTickerProviderStateMixin 
   final List<Widget> _pages = [
     const WindowsHome(),
     const EventPageView(),
-    const WindowsProfile(),
+    const Profile(),
   ];
   final List<String> _pageName = [
     "主页",

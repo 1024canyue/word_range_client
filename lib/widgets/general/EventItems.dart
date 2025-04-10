@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:word_range_client/pojo/vo/EventItemVo.dart';
 
 import '../../pages/general/EventDetailView.dart';
+import '../../pojo/vo/EventVo.dart';
 
 class EventItem extends StatefulWidget {
-  const EventItem({super.key, required this.eventItemVo,});
+  const EventItem({super.key, required this.eventVo, this.onTap,});
 
-  final EventItemVo eventItemVo;
+  final EventVo eventVo;
+  final VoidCallback? onTap;
 
 
   @override
@@ -16,22 +17,60 @@ class EventItem extends StatefulWidget {
 class _EventItemState extends State<EventItem> {
 
   Widget _initRemainingDaysTips(){
-    int? remainingDays = widget.eventItemVo.remainingDays;
-    if(remainingDays != null){
+    String? endDate = widget.eventVo.endDate;
+    if(endDate != null){
+      DateTime endDateTime = DateTime.parse(endDate);
+      DateTime now = DateTime.now();
+      Duration difference = endDateTime.difference(now);
+      int remainingDays = difference.inDays;
       return _RemainingDaysTips(remainingDay: remainingDays);
     }
     return const SizedBox();
   }
 
+  Widget _initTitleAndSubtitle() {
+    return Positioned(
+      bottom: 10,
+      left: 10,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.5),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.eventVo.title!,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 20,
+              ),
+            ),
+            Text(
+              "-- ${widget.eventVo.subTitle}",
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 17,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   DecorationImage _initImage(){
-    return widget.eventItemVo.imageUrl == null ?
+    return widget.eventVo.imageUrl == null ?
     const DecorationImage(
         fit: BoxFit.cover,
         image: AssetImage("assets/images/Default_event_picture.png")
     ):
     DecorationImage(
         fit: BoxFit.cover,
-        image: NetworkImage(widget.eventItemVo.imageUrl!)
+        image: NetworkImage(widget.eventVo.imageUrl!)
     );
   }
 
@@ -39,7 +78,7 @@ class _EventItemState extends State<EventItem> {
     // TODO:到时候这里 判断也没有 rountName，决定跳转到哪个页面
     Navigator.of(context).push(
         MaterialPageRoute(
-            builder: (context) => EventDetailView(eventItemVo: widget.eventItemVo,)
+            builder: (context) => EventDetailView(eventVo: widget.eventVo,)
         )
     );
   }
@@ -53,13 +92,13 @@ class _EventItemState extends State<EventItem> {
         elevation: 3,
         color: Theme.of(context).colorScheme.secondary.withAlpha(170),
         child: InkWell(
-          onTap: toEventDetailPage,
+          onTap: widget.onTap ?? toEventDetailPage,
           child: Column(
             children: [
               Stack(
                 children: [
                   Hero(
-                      tag: "event_${widget.eventItemVo.id}_image",
+                      tag: "event_${widget.eventVo.id}_image",
                       child: AspectRatio(
                         aspectRatio: 16/9,   // 16:9
                         child: Container(
@@ -71,15 +110,9 @@ class _EventItemState extends State<EventItem> {
                       )
                   ),
                   _initRemainingDaysTips(),
+                  _initTitleAndSubtitle(),
                 ],
               ),
-              ListTile(
-                title: Text(
-                  widget.eventItemVo.title,
-                  style: const TextStyle(fontWeight: FontWeight.w500),
-                ),
-                subtitle: Text("-- ${widget.eventItemVo.subTitle}"),
-              )
             ],
           ),
         )
