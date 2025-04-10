@@ -10,6 +10,7 @@ import 'package:word_range_client/widgets/profile/UserProfile.dart';
 
 import '../../pojo/vo/UserVo.dart';
 import '../../widgets/appInfo/AppInfoFooter.dart';
+import '../../widgets/profile/ActivityIntegral.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -76,35 +77,7 @@ class _PhoneProfileState extends State<Profile> {
                 ),
               ),
               // 积分卡片
-              Card(
-                  elevation: 6,
-                  shape: RoundedRectangleBorder(              // 形状
-                      borderRadius: BorderRadius.circular(15)   // 圆角
-                  ),
-                  margin: const EdgeInsets.all(10),
-                  child: const SizedBox(
-                    height: 70,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          "我的积分:200",
-                          style: TextStyle(
-                              fontSize: 20
-                          ),
-                        ),
-                        SizedBox(),
-                        Text(
-                          "进入积分商城 >",
-                          style: TextStyle(
-                              fontSize: 15
-                          ),
-                        )
-                      ],
-                    ),
-                  )
-              ),
+              const ActivityIntegral(),
               const Expanded(
                   child: Features()
               ),

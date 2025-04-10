@@ -69,5 +69,14 @@ class UserRepository{
     }
   }
 
+  static Future<Result> getUserActivityIntegral() async {
+    try{
+      Result result = await _httpService.get("apiV1/user/activityIntegral/ByJwt");
+      return result;
+    }catch(e){
+      throw Exception(e);
+    }
+  }
+
 
 }

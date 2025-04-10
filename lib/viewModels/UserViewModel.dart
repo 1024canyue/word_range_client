@@ -95,6 +95,11 @@ class UserViewModel {
     return result;
   }
 
+  Future<Result> getUserActivityIntegral() async {
+    Result result = await UserRepository.getUserActivityIntegral();
+    return result;
+  }
+
 
 
 }
